@@ -1,0 +1,1 @@
+Welcome to the Seed wiki. This wiki is used to document the implementation and design decisions in the Seed repo. Since the Seed repo coordinates the subsidiary repos (Corepops, Base, Docs), it is also used to discuss the partitioning of the Poplog-tree into multiple repos.

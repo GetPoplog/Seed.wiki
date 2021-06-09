@@ -1,0 +1,46 @@
+## Aims of the Seed Makefile
+
+The purpose of the Seed Makefile is to automate the key tasks in building and installing a fully working Poplog system. I also wanted it to help bring Poplog into the wider Linux/Unix packaging ecosystem and a Makefile, rather than a raw shell script, is one of the stepping stones for doing this.
+
+It is intended to operate in two scenarios:
+
+* Where the Seed repo has been cloned along with its supporting scripts.
+* Where the Makefile has been downloaded _on its own_ into a new clean directory, which is how the [GetPoplog.sh](/GetPoplog/Seed/blob/main/GetPoplog.sh) works.
+
+In each case, the Makefile supports the following targets:
+
+* build - downloads the sources and builds a Poplog tree in `_build/poplog_base`
+* install - installs the newly built-tree into the POPLOG_HOME_DIR, defaulting to /usr/local/poplog
+* clean - removes all downloaded and built artefacts
+* jumpstart - installs the required packages; a one-time convenience.
+
+## Declarative Targets
+
+We aim to make our internal targets independent, restartable and monotonic. Independent means that the targets can be made in any order and automatically sort out their own dependencies. Restartable means that when a target fails, it is safe to continue from where it left off. We manage the latter by arranging that any file-updates are deferred until all potentially failing operations are complete. Monotonic means that once a target succeeds it is not re-executed (at least not until `make clean`).
+
+Building a fully working Poplog-tree requires multiple build phases that imperatively operate in-place. However Makefiles work best when they exclusively add new files rather than update files through multiple, hard-to-identify stages. So one of the tricks used was to create declarative targets that represented the successful completion of imperative operations. These are implemented by empty "proxy flag" files and have the form `_build/NAME.proxy`. 
+
+Another trick we use is to copy entire directory-trees to safely isolate file-updates. If some part if the update fails the targets are designed to re-copy the trees when restarted. This does mean that the build process uses more disk space than might be expected but we think this is the right tradeoff. Besides, Poplog is a very small system by today's standards.
+
+## Build Variables
+
+We wanted to make it possible to install the Poplog-tree in an arbitrary folder. The installation folder is defined by the make-variable POPLOG_HOME_DIR, which plays a similar role to PREFIX in many other build scripts. By default this is `/usr/local/poplog` but another good choice would be `/opt/poplog`. By overriding the POPLOG_HOME_DIR this is straightforward. Note that this variable is only referenced during installation.
+
+```sh
+# Install the Poplog-tree into /opt/poplog (the poplog commander will still be in /usr/local/bin)
+make build
+sudo make install POPLOG_HOME_DIR=/opt/poplog
+```
+
+We also wanted to make it possible to put the symlink to the poplog commander tool in another `bin` directory apart from `/usr/local/bin`. And this can be done by overriding the EXEC_DIR variable during installation.
+```sh
+# Install the Poplog-tree into /opt/poplog and the commander into /usr/bin
+make build
+sudo make install POPLOG_HOME_DIR=/opt/poplog EXEC_DIR=/usr/bin
+```
+
+It is also important to be able to use an experimental branch. This is intended to be done via the MAIN_BRANCH variable. However with the separation into different repos we aren't too sure this is what will be needed - when we get CI working we will have to revisit this.
+
+## Overwriting a Previous Installation - or Not?
+
+To be continued .... (suspenseful pause)

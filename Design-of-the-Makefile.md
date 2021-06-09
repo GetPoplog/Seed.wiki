@@ -43,6 +43,22 @@ sudo make install POPLOG_HOME_DIR=/opt/poplog EXEC_DIR=/usr/bin
 
 It is also important to be able to use an experimental branch. This is intended to be done via the MAIN_BRANCH variable. However with the separation into different repos we aren't too sure this is what will be needed - when we get CI working we will have to revisit this.
 
+## Side-by-Side Versions 
+
+It is not that unusual to have multiple Poplog installations on the same machine. To support this configuration, the install-target will not remove different earlier (or later) versions. So the `$POPLOG_HOME_DIR` might look like this:
+
+```sh
+$ ls -l /usr/local/poplog
+total 7
+drwxrwxrwx 3 root  root  4096 May 17 10:40 V15
+drwxrwxrwx 3 root  root  4096 May 17 10:40 V16
+lrwxrwxrwx 1 steve steve   33 May  9 05:06 current_usepop -> V16/poplog_base
+```
+
+When adding a new version of Poplog, a new folder is added to `$POPLOG_HOME_DIR` and the `current_usepop` symlink is updated to that new folder. To use a particular version, simply use the commander-tool with the version appended e.g. `poplogV15` or `poplogV16`.
+
+By contrast, uninstall removes all versions of Poplog.
+
 ## Overwriting a Previous Installation - or Not?
 
 To be continued .... (suspenseful pause)

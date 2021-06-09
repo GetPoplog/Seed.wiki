@@ -57,13 +57,27 @@ lrwxrwxrwx 1 steve steve   33 May  9 05:06 current_usepop -> V16/poplog_base
 
 When adding a new version of Poplog, a new folder is added to `$POPLOG_HOME_DIR` and the `current_usepop` symlink is updated to that new folder. To use a particular version, simply use the commander-tool with the version appended e.g. `poplogV15` or `poplogV16`.
 
-By contrast, uninstall removes all versions of Poplog.
+By contrast, uninstall make no attempt to act on a specific version but removes all versions of Poplog.
 
 ## Overwriting a Previous Installation - or Not?
 
-To be continued .... (suspenseful pause)
+If the same version is installed a second time, the install-target will preserve the existing Poplog-tree. For example if there was already a `V16` installed then re-installing it will rename it to `V16.orig` and then create a new Poplog-tree in `V16`. A further attempt to install will preserve the `V16.orig` if it exists - instead it will remove any `V16.prev`, rename the existing tree to `V16.prev` and then create the new Poplog-tree in `V16`. The effect is like this:
+
+```
+After 1 install:  V16
+After 2 installs: V16 V16.orig
+After 3 installs: V16 V16.prev V16.orig 
+After more:       V16 V16.prev V16.orig
+```
+
+The general idea behind this scheme is not to lose a long-standing version (hence `V16.orig` does not get overwritten) but if you run multiple installations in a short space of time, not to clog up the `$POPLOG_HOME_DIR` with lots of backups.
 
 ## Support Scripts and the 2 Use Cases
 
-To be continued ....
+The other files in the Seed repo are called support-scripts. These have a special status.
+
+ - In the use-case where we clone the repo these are not artefacts and so the clean-target should not affect them. Updating them is done by `git pull` in that case.
+ - In the use-case where we start from a single Makefile, we download those support-scripts and the clean-target will remove them. After each clean-up, we have to do a fresh download. 
+
+If the Makefile discovers that the support scripts are not there, it will download them immediately and leave a flag-file (_build/CleanSupportScripts.flag) behind. On clean-up a mark-file will indicate that all the support-scripts should be removed.
 

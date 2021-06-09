@@ -10,9 +10,11 @@ It is intended to operate in two scenarios:
 In each case, the Makefile supports the following targets:
 
 * build - downloads the sources and builds a Poplog tree in `_build/poplog_base`
-* install - installs the newly built-tree into the POPLOG_HOME_DIR, defaulting to /usr/local/poplog
+* install - installs the newly built-tree as a new version into the POPLOG_HOME_DIR, defaulting to /usr/local/poplog
 * clean - removes all downloaded and built artefacts
 * jumpstart - installs the required packages; a one-time convenience.
+* uninstall - removes the entire Poplog installation (all-versions) and symlink but leaves a backup in /tmp
+* really-uninstall-poplog - removes the entire Poplog installation (all-versions) and symlink, no backup
 
 ## Declarative Targets
 

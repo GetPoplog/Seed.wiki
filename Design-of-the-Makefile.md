@@ -46,3 +46,8 @@ It is also important to be able to use an experimental branch. This is intended 
 ## Overwriting a Previous Installation - or Not?
 
 To be continued .... (suspenseful pause)
+
+## Support Scripts and the 2 Use Cases
+
+To be continued ....
+

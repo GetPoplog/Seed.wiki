@@ -20,5 +20,6 @@ The next option was to provide a fully linuxified command-line with long and sho
 
 So we struck a careful compromise: `poplog <action> <options>` would treat `<action>` as a keyword describing the action to be taken rather than just the name of an executable. The actions would be chosen to correspond to familiar Poplog commands. For example `poplog clisp` runs the clisp command. And `poplog ved myfile.p` runs the Ved editor on a file. But this gave the freedom to be able to handle `poplog im` for going straight into an immediate mode buffer. And `poplog exec <command>` was the get-out-of-jail action that allowed the user to perform any Poplog command and not just the ones that have actions assigned.
 
+We felt this compromise would be reasonably acceptable to both new users and Poplog experts alike. And, it is important to add, this `poplog` command takes nothing away from existing users who can carry on using their usual set-up.
 
 

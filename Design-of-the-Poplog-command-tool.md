@@ -8,7 +8,7 @@ The `poplog` command tool is designed to do away with the need to include a `pop
  - It directly supports multiple Poplog versions without the need to manipulate environment-variables.
  - It keeps the environment-variables clean and easy to understand.
  - It prevents accidental command completions against Poplog's many scripts (e.g. `pu`).
- - It makes startup faster.
+ - It makes startup faster because it is a single C executable and not a series of chained shell scripts.
 
 A version of this tool was moth-balled by Steve Leach in Nov 2002 under the banner of the poplog-wrapper. We reviewed this work as part of this new design effort and it strongly influenced the choice of design from amongst the possible alternatives.
 
@@ -36,4 +36,8 @@ We achieved the capture by running the `popenv.sh` script inside `env -i`, which
 
 However there is an annoying wrinkle, which is that the value of $usepop must point to a valid Poplog-tree. That is because the `popenv.sh` finds further scripts inside the Poplog-tree to run. So we constructed the second value of $usepop by using `$usepop/pop/..` because `pop` is guaranteed to exist in a valid Poplog-tree.
 
+## Dynamically writing C-code
 
+The command-tool is written in C. However, we capture the environment variables by running the `$popcom/popenv.sh` and from the output of that command we write the C code. Now it is arguable that the neatest solution is to script the C code using Pop-11. However we wanted to both minimise the dependencies and avoid strange failure modes. And that meant not assuming Pop-11 was available. So we reverted to the small set of tools on which the Poplog build process depends i.e. gcc and basic Unix tools like sh, sed, grep etc. Hence we chose to generate the C-code using a shell script.
+
+We considered writing this in Python, which is certainly a much more natural tool for tasks like this. But we have a general reluctance to widen the dependencies to include any other complex programming language and this use-case just didn't seem to justify that big increase.

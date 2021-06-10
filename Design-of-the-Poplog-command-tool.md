@@ -10,3 +10,15 @@ The `poplog` command tool is designed to do away with the need to include a `pop
  - It prevents accidental command completions against Poplog's many scripts (e.g. `pu`).
  - It makes startup faster.
 
+A version of this tool was moth-balled by Steve Leach in Nov 2002 under the banner of the poplog-wrapper. We reviewed this work as part of this new design effort and it strongly influenced the choice of design from amongst the possible alternatives.
+
+## Design Alternatives
+
+There were three designs considered. The first was the simplest possible idea, where `% poplog <command> <options>` would simply spawn a process, set up the Poplog environment, and run the `<command> <options>`. This was very attractive in terms of simplicity but was not as ambitious in _linuxifying_ Poplog. For example `poplog --help` would not do anything useful or expected and `poplog` on its own would be an error. And accessing HELP * SYSTEM would be `poplog pop11 help system`, which seemed excessively indirect.
+
+The next option was to provide a fully linuxified command-line with long and short options and more rigorous and orthogonal design of the modes for running Poplog. This means taking over the command line processing entirely and rewriting it into the idiosyncratic Poplog option-format. That is exactly what the poplog-wrapper work did in 2002. The big catch is that this is surprisingly difficult because of the non-orthogonality of the current options - and it requires writing a lot of documentation from scratch - and risks lacking familiarity and appeal to Poplog experts.
+
+So we struck a careful compromise: `poplog <action> <options>` would treat `<action>` as a keyword describing the action to be taken rather than just the name of an executable. The actions would be chosen to correspond to familiar Poplog commands. For example `poplog clisp` runs the clisp command. And `poplog ved myfile.p` runs the Ved editor on a file. But this gave the freedom to be able to handle `poplog im` for going straight into an immediate mode buffer. And `poplog exec <command>` was the get-out-of-jail action that allowed the user to perform any Poplog command and not just the ones that have actions assigned.
+
+
+

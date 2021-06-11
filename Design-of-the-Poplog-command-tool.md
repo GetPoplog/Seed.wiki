@@ -41,3 +41,7 @@ However there is an annoying wrinkle, which is that the value of $usepop must po
 The command-tool is written in C. However, we capture the environment variables by running the `$popcom/popenv.sh` and from the output of that command we write the C code. Now it is arguable that the neatest solution is to script the C code using Pop-11. However we wanted to both minimise the dependencies and avoid strange failure modes. And that meant not assuming Pop-11 was available. So we reverted to the small set of tools on which the Poplog build process depends i.e. gcc and basic Unix tools like sh, sed, grep etc. Hence we chose to generate the C-code using a shell script.
 
 We considered writing this in Python, which is certainly a much more natural tool for tasks like this. But we have a general reluctance to widen the dependencies to include any other complex programming language and this use-case just didn't seem to justify that big increase.
+
+## Allowing Selective Overriding of the Poplog Environment Variables
+
+A legitimate use-case for advanced Poplog programmers is to selectively override some of Poplog's environment variables in order to try out some new build of Poplog. This can be achieved by `% poplog exec env VAR=VALUE COMMAND`. However, in order to make it clear that this is a supported scenario the `env` action was added that simply invokes the `env` program. 

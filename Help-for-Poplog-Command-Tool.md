@@ -1,3 +1,4 @@
+```
 Usage: poplog [action-word] [options] [file(s)]
 
 This poplog "commander" runs various Poplog commands (pop11, prolog, etc) with
@@ -105,4 +106,5 @@ poplog poplibr [OPTION] [W-LIBRARY] [W-FILE]...
     help on these commands.
 
         % poplog help popc
+```
 

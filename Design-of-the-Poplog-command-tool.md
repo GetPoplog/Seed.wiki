@@ -2,13 +2,15 @@
 
 The `poplog` command tool is designed to do away with the need to include a `poplog.sh` script before you can use the Poplog commands of `pop11`, `prolog`, `clisp`, `ved`, `xved` etc. This has several benefits:
 
+ - It makes installation simpler - there's no configure-and-debug step
  - It makes Poplog much more familiar to new Linux/Unix users, working much like Python or Ruby with a single entry-point.
  - Scripting with Poplog is now as easy as scripting with Python/Ruby etc - no more detection of whether or not the `poplog.sh` script has been run etc.
  - It makes scripting safer because it prevents hijacking of the script through environment-variable manipulation.
  - It directly supports multiple Poplog versions without the need to manipulate environment-variables.
  - It keeps the environment-variables clean and easy to understand.
  - It prevents accidental command completions against Poplog's many scripts (e.g. `pu`).
- - It makes startup faster because it is a single C executable and not a series of chained shell scripts.
+ - Supports direct entry for help/teach/ref and immediate modes.
+ - Allows future convergence on more familiar long options without the need to hack the pop sources.
 
 A version of this tool was moth-balled by Steve Leach in Nov 2002 under the banner of the poplog-wrapper. We reviewed this work as part of this new design effort and it strongly influenced the choice of design from amongst the possible alternatives.
 

@@ -43,7 +43,7 @@ make build
 sudo make install POPLOG_HOME_DIR=/opt/poplog EXEC_DIR=/usr/bin
 ```
 
-It is also important to be able to use an experimental branch. This is intended to be done via the MAIN_BRANCH variable. However with the separation into different repos we aren't too sure this is what will be needed - when we get CI working we will have to revisit this.
+It is also important to be able to use an experimental branch. This is intended to be done via the `MAIN_BRANCH` variable. However with the separation into different repos we aren't too sure this is what will be needed - when we get CI working we will have to revisit this.
 
 ## Side-by-Side Versions 
 

@@ -24,7 +24,7 @@ We aim to make our internal targets independent, restartable and monotonic. Inde
 
 Building a fully working Poplog-tree requires multiple build phases that imperatively operate in-place. However Makefiles work best when they exclusively add new files rather than update files through multiple, hard-to-identify stages. So one of the tricks used was to create declarative targets that represented the successful completion of imperative operations. These are implemented by empty "proxy flag" files and have the form `_build/NAME.proxy`. 
 
-Another trick we use is to copy entire directory-trees to safely isolate file-updates. If some part if the update fails the targets are designed to re-copy the trees when restarted. This does mean that the build process uses more disk space than might be expected but we think this is the right tradeoff. Besides, Poplog is a very small system by today's standards.
+Another trick we use is to copy entire directory-trees to safely isolate file-updates. If some part of the update fails the targets are designed to re-copy the trees when restarted. This does mean that the build process uses more disk space than might be expected but we think this is the right tradeoff. Besides, Poplog is a very small system by today's standards.
 
 ## Build Variables
 

@@ -81,5 +81,5 @@ The other files in the Seed repo are called support-scripts. These have a specia
  - In the use-case where we clone the repo these are not artefacts and so the clean-target should not affect them. Updating them is done by `git pull` in that case.
  - In the use-case where we start from a single Makefile, we download those support-scripts and the clean-target will remove them. After each clean-up, we have to do a fresh download. 
 
-If the Makefile discovers that the support scripts are not there, it will download them immediately and leave a flag-file (_build/CleanSupportScripts.flag) behind. On clean-up a mark-file will indicate that all the support-scripts should be removed.
+If the Makefile discovers that the support scripts are not there, it will download them immediately and leave a flag-file (`_build/CleanSupportScripts.flag`) behind. On clean-up a mark-file will indicate that all the support-scripts should be removed.
 

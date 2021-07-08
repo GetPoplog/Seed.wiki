@@ -24,19 +24,19 @@ So we struck a careful compromise: `poplog <action> <options>` would treat `<act
 
 We felt this compromise would be reasonably acceptable to both new users and Poplog experts alike. And, it is important to add, this `poplog` command takes nothing away from existing users who can carry on using their usual set-up.
 
-## Self-homing and setting $usepop
+## Self-homing and setting `$usepop`
 
-One of the implementation objectives was to be able to move the Poplog-tree easily. This was achieved by having the `poplog` command-tool dynamically discovering its own location and hence the location of the Poplog-tree and setting the $usepop variable to that value. This value is then substituted into Poplog's environment variables as needed.
+One of the implementation objectives was to be able to move the Poplog-tree easily. This was achieved by having the `poplog` command-tool dynamically discovering its own location and hence the location of the Poplog-tree and setting the `$usepop` variable to that value. This value is then substituted into Poplog's environment variables as needed.
 
 For an executable to reliably discover its canonical location has traditionally been an intractable task. With more recent versions of Linux it has been made possible through the use of `/proc/self/exe`.
 
-## Substituting $usepop
+## Substituting `$usepop`
 
-Broadly speaking, $usepop is the root of the Poplog-tree. Many other Poplog environment variables reference $usepop. So this presented a design challenge: how to capture the set of environment-variables set up by running `$popcom/popenv.sh` but reliably identify where $usepop had been substituted?
+Broadly speaking, `$usepop` is the root of the Poplog-tree. Many other Poplog environment variables reference `$usepop`. So this presented a design challenge: how to capture the set of environment-variables set up by running `$popcom/popenv.sh` but reliably identify where `$usepop` had been substituted?
 
-We achieved the capture by running the `popenv.sh` script inside `env -i`, which creates a clean, empty environment, and then running `env` again. We identify where $usepop was substituted by a simple match against its value. Now this might be unreliable, finding accidental matches. However we re-run the process with a different value for $usepop and see if the results are stable. This is not perfect but it is effective in practice.
+We achieved the capture by running the `popenv.sh` script inside `env -i`, which creates a clean, empty environment, and then running `env` again. We identify where `$usepop` was substituted by a simple match against its value. Now this might be unreliable, finding accidental matches. However we re-run the process with a different value for `$usepop` and see if the results are stable. This is not perfect but it is effective in practice.
 
-However there is an annoying wrinkle, which is that the value of $usepop must point to a valid Poplog-tree. That is because the `popenv.sh` finds further scripts inside the Poplog-tree to run. So we constructed the second value of $usepop by using `$usepop/pop/..` because `pop` is guaranteed to exist in a valid Poplog-tree.
+However there is an annoying wrinkle, which is that the value of `$usepop` must point to a valid Poplog-tree. That is because the `popenv.sh` finds further scripts inside the Poplog-tree to run. So we constructed the second value of `$usepop` by using `$usepop/pop/..` because `pop` is guaranteed to exist in a valid Poplog-tree.
 
 ## Dynamically writing C-code
 

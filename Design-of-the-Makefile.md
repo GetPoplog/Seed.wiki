@@ -12,7 +12,7 @@ It is intended to operate in several "pre-build" scenarios:
 In each case, the Makefile supports the following targets:
 
 * build - downloads the sources and builds a Poplog tree in `_build/poplog_base`
-* install - installs the newly built-tree as a new version into the POPLOG_HOME_DIR, defaulting to /usr/local/poplog
+* install - installs the newly built-tree as a new version into the `POPLOG_HOME_DIR`, defaulting to `/usr/local/poplog`
 * clean - removes all downloaded and built artefacts
 * jumpstart - installs the required packages; a one-time convenience.
 * uninstall - removes the entire Poplog installation (all-versions) and symlink but leaves a backup in /tmp
@@ -28,7 +28,7 @@ Another trick we use is to copy entire directory-trees to safely isolate file-up
 
 ## Build Variables
 
-We wanted to make it possible to install the Poplog-tree in an arbitrary folder. The installation folder is defined by the make-variable POPLOG_HOME_DIR, which plays a similar role to PREFIX in many other build scripts. By default this is `/usr/local/poplog` but another good choice would be `/opt/poplog`. By overriding the POPLOG_HOME_DIR this is straightforward. Note that this variable is only referenced during installation.
+We wanted to make it possible to install the Poplog-tree in an arbitrary folder. The installation folder is defined by the make-variable `POPLOG_HOME_DIR`, which plays a similar role to `PREFIX` in many other build scripts. By default this is `/usr/local/poplog` but another good choice would be `/opt/poplog`. By overriding the `POPLOG_HOME_DIR` this is straightforward. Note that this variable is only referenced during installation.
 
 ```sh
 # Install the Poplog-tree into /opt/poplog (the poplog commander will still be in /usr/local/bin)
@@ -36,7 +36,7 @@ make build
 sudo make install POPLOG_HOME_DIR=/opt/poplog
 ```
 
-We also wanted to make it possible to put the symlink to the poplog commander tool in another `bin` directory apart from `/usr/local/bin`. And this can be done by overriding the EXEC_DIR variable during installation.
+We also wanted to make it possible to put the symlink to the poplog commander tool in another `bin` directory apart from `/usr/local/bin`. And this can be done by overriding the `EXEC_DIR` variable during installation.
 ```sh
 # Install the Poplog-tree into /opt/poplog and the commander into /usr/bin
 make build

@@ -4,9 +4,8 @@ The purpose of the Seed Makefile is to automate the key tasks in building and in
 
 It is intended to operate in several "pre-build" scenarios:
 
-* Where the Makefile has been downloaded _on its own_ into a new clean directory, which is how the [GetPoplog.sh](/GetPoplog/Seed/blob/main/GetPoplog.sh) works. No pre-build step is required: `make build`.
+* Where the Seed repo has been cloned (or downloaded) along with its supporting scripts. No pre-build step is required: `make build`
 * Where the set of resources have been downloaded in advance: `make download && make build`
-* Where the Seed repo has been cloned along with its supporting scripts. Again no pre-build step is required: `make build`
 * Where the Seed, Base, Docs and Corepops repo have been cloned together. In this case we acquire the set of build resources from the others repos: `make use-repos && make build`
 
 In each case, the Makefile supports the following targets:

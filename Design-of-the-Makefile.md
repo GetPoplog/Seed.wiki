@@ -56,9 +56,7 @@ drwxrwxrwx 3 root  root  4096 May 17 10:40 V16
 lrwxrwxrwx 1 steve steve   33 May  9 05:06 current_usepop -> V16/poplog_base
 ```
 
-When adding a new version of Poplog, a new folder is added to `$POPLOG_HOME_DIR` and the `current_usepop` symlink is updated to that new folder. To use a particular version, simply use the commander-tool with the version appended e.g. `poplogV15` or `poplogV16`.
-
-By contrast, uninstall make no attempt to act on a specific version but removes all versions of Poplog.
+When adding a new version of Poplog, a new folder is added to `$POPLOG_HOME_DIR` and the `current_usepop` symlink is updated to that new folder. By contrast, uninstall make no attempt to act on a specific version but removes all versions of Poplog.
 
 ## Overwriting a Previous Installation - or Not?
 

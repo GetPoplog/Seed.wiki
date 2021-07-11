@@ -16,7 +16,7 @@ This rich capability is delivered not through a tightly organised file structure
 
 # $poplocal
 
-Although easy to understand and hack, search-lists are a very unstructured way of providing extensibility. So in addition there is a loose folder structure that we call a _Poplog-tree_. It has roughly the following shape
+Although easy to understand and manipulate, search-lists are a very unstructured way of providing extensibility. So in addition there is a loose folder structure that we call a _Poplog-tree_. It has roughly the following shape
 ```
 <tree-root>
     auto/    files that correspond to autoloadable variables
@@ -26,4 +26,7 @@ Although easy to understand and hack, search-lists are a very unstructured way o
     ref/     ditto
     doc/     ditto
 ```
-The search-lists are initialised to respect this structure. For example `vedhelplist` includes both `$poplocal/local/help` and `$poplocal/local/teach`. 
+The search-lists are set-up to respect this structure. For example `vedhelplist` includes both `$poplocal/local/help` and `$poplocal/local/teach`. And this pragmatic structure brings a rough and ready order.
+
+Only a fool would imagine that this tames search-lists. There is no warning when one search list shadows another and there is no protection against one library masking another and accidentally loading into the wrong project. They are a flexible, practical but flawed method.
+

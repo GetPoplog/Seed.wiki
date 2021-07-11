@@ -34,3 +34,5 @@ Only a fool would imagine that this tames search-lists. There is no warning when
 
 The `$poplocal/local` tree is intended to allow an individual or organisation to extend Poplog with additional packages or customisation _as if they were part of the base system_. In other words, the additions here will not just affect a particular user, they will also affect any Poplog script that compiles and/or runs on that system.
 
+This has several implications. The first and simplest is that `$poplocal/local` must not be on read-only media. That is trivial on a standard installation. However, in a snap or appImage or any other structured delivery, the main Poplog-tree is mounted on a read-only area. The default definition of `$poplocal` is `$usepop/..` which is read-only. So we definitely need to override the default definition in those cases.
+

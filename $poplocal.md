@@ -14,7 +14,7 @@ This rich capability is delivered not through a tightly organised file structure
 
 (See HELP SEARCH_LISTS for more details)
 
-# $poplocal
+# A Poplog-tree
 
 Although easy to understand and manipulate, search-lists are a very unstructured way of providing extensibility. So in addition there is a loose folder structure that we call a _Poplog-tree_. It has roughly the following shape
 ```
@@ -29,4 +29,8 @@ Although easy to understand and manipulate, search-lists are a very unstructured
 The search-lists are set-up to respect this structure. For example `vedhelplist` includes both `$poplocal/local/help` and `$poplocal/local/teach`. And this pragmatic structure brings a rough and ready order.
 
 Only a fool would imagine that this tames search-lists. There is no warning when one search list shadows another and there is no protection against one library masking another and accidentally loading into the wrong project. They are a flexible, practical but flawed method.
+
+# What Gets Installed in $poplocal/local?
+
+The `$poplocal/local` tree is intended to allow an individual or organisation to extend Poplog with additional packages or customisation _as if they were part of the base system_. In other words, the additions here will not just affect a particular user, they will also affect any Poplog script that compiles and/or runs on that system.
 

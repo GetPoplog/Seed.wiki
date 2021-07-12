@@ -38,7 +38,9 @@ This has several implications. The first and simplest is that `$poplocal/local` 
 
 It also means that `$poplocal/local` should not be part of a user's `$HOME` directory. There is an alternative Poplog-tree for user-oriented customisations, namely `$poplib`. But because `$poplocal` is intended to be a system-wide, pervasive, unavoidable customisation that affects all scripts for all users on the system, it has to be located somewhere else. And this also suggests that it has to be off to one side of the main Poplog-tree e.g. `/usr/local/poplocal`.
 
-# Candidate Default Locations for $poplocal
+# Unavailable Locations for $poplocal
+
+## The default location of $usepop/.. is unavailable
 
 Because GetPoplog aims to deliver Poplog in a convenient way, we give particular priority to "1-click" installers such as [snap](https://snapcraft.io/), [appImage](https://appimage.org/) and in the future [FlatPak](https://www.flatpak.org/) and more exotic environments such as [Jupyter](https://jupyter.org/) and [Sandstorm](https://sandstorm.io). And as a general principle we want to minimise the variations between different installations, so that an installation via (say) `snap` is difficult to distinguish from an installation via [`dpkg`](https://en.wikipedia.org/wiki/Dpkg). 
 
@@ -52,4 +54,11 @@ This means that we have to be prepared to accept that the base of the Poplog-tre
         pop/...
 ```
 
-This super-structure is also captured as read-only. And it is that capture gives rise to a conflict. It conflicts with the usual default for `$poplocal` being `$usepop/..` since `$poplocal/local` must be writeable. (Of course we could make $poplocal/local a symlink to somewhere else but that barely kicks the can down the road since we immediately ask that somewhere else will be.)
+This super-structure is also captured as read-only. And it is that capture gives rise to a conflict. It conflicts with the usual default for `$poplocal` being `$usepop/..` since `$poplocal/local` must be writeable. (Of course we could make $poplocal/local a symlink to somewhere else but that barely kicks the can down the road since we immediately ask that somewhere else will be.) And since `$poplocal` must be writeable for a sysadmin, this unfortunately rules out the default location.
+
+## $poplib is inappropriate
+
+The `$poplib` environment variable names a third, under-developed Poplog-tree. This tree is primarily intended for users to customise their Poplog interactive-development experience rather than extend Poplog with additional libraries. (There is no pre-defined method for the latter, although it is easy and sensible to roll-your own.)
+
+The GetPoplog preferred location for `$pop 
+

@@ -37,3 +37,7 @@ The `$poplocal/local` tree is intended to allow an individual or organisation to
 This has several implications. The first and simplest is that `$poplocal/local` must not be on read-only media. That is trivial on a standard installation. However, in a snap or appImage or any other structured delivery, the main Poplog-tree is mounted on a read-only area. The default definition of `$poplocal` is `$usepop/..` which is read-only. So we definitely need to override the default definition in those cases.
 
 It also means that `$poplocal/local` should not be part of a user's `$HOME` directory. There is an alternative Poplog-tree for user-oriented customisations, namely `$poplib`. But because `$poplocal` is intended to be a system-wide, pervasive, unavoidable customisation that affects all scripts for all users on the system, it has to be located somewhere else. And this also suggests that it has to be off to one side of the main Poplog-tree e.g. `/usr/local/poplocal`.
+
+# Candidate Default Locations for $poplocal
+
+Because GetPoplog aims to deliver Poplog in a convenient way, we give particular priority to "1-click" installers such as [snap](https://snapcraft.io/), [appImage](https://appimage.org/) and in the future [FlatPak](https://www.flatpak.org/) and more exotic environments such as [Jupyter](https://jupyter.org/) and [Sandstorm](https://sandstorm.io).

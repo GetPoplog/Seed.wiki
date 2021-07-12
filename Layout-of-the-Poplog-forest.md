@@ -14,8 +14,6 @@ $POPLOG_HOME_DIR
  
 $poplocal/  <-- default to $usepop/../../poplocal - will need a change
     local/
-        init.p      } need to alter pop11_compile.p, sysinitcomp() & the associated REF SYSTEM
-        vedinit.p   }
         auto/   <-- $poplocalauto, default is OK
         lib/
         psv/    <-- $poplocalbin - will need a change

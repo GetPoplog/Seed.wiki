@@ -10,7 +10,6 @@ This page describes the current plan for laying out these folders. As we get mor
 $POPLOG_HOME_DIR
     V16
     current_usepop -> V16
-
  
 $poplocal/  <-- default to $usepop/../../poplocal - will need a change
     local/

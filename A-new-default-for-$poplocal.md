@@ -58,7 +58,22 @@ This super-structure is also captured as read-only. And it is that capture gives
 
 ## $poplib is inappropriate
 
-The `$poplib` environment variable names a third, under-developed Poplog-tree. This tree is primarily intended for users to customise their Poplog interactive-development experience rather than extend Poplog with additional libraries. (There is no pre-defined method for the latter, although it is easy and sensible to roll-your own.)
+The `$poplib` environment variable names a third, under-developed Poplog-tree. This tree is primarily intended for users to customise their Poplog interactive-development experience rather than extend Poplog with additional libraries. There is no pre-defined method for the latter, although it is easy for users to implement roll-your own.
 
-The GetPoplog preferred location for `$pop 
+Because `$poplib` defaults to a folder in the user's `$HOME` folder, it varies depending on which user account is running Poplog. Since `$poplocal` is supposed to be a system-wide extension for all accounts, including script accounts, it is inappropriate to use any reference relative to `$poplib`.
+
+## /etc/poplog, /etc/opt/poplog, /usr/share and /usr/local/share are problematic
+
+Because we need to store local saved images in `$poplocalbin` and saved images are binary objects, we should not be using any architecture independent location for saved images. Now `$poplocalbin` does not have to be inside `$poplocal` but that is preferred. In addition, `$poplocal` may contain object files, which is the nail in the coffin. None of these architecture-independent folders are appropriate.
+
+# The GetPoplog Preferred Location
+
+Ultimately the [Linux Filesystem Hierarchy Standard](https://refspecs.linuxfoundation.org/FHS_3.0/fhs/index.html) gives insufficient guidance on where local customisations of base applications that have a few architecture-dependent files should be kept. There are two main candidates however:
+
+ - In `$usepop/../../poplocal` aka `$PREFIX/poplocal`
+ - In `/usr/lib/poplocal` or `/usr/local/lib/poplocal` (or use `poplog` rather than `poplocal`)
+
+
+
+
 

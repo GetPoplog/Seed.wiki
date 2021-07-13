@@ -42,13 +42,28 @@ $PREFIX                                - prefix
                 ved/...
                 x/...
 ```
- 
-$poplocal/  <-- default to $usepop/../../poplocal - will need a change
-    local/
-        auto/   <-- $poplocalauto, default is OK
-        lib/
-        psv/    <-- $poplocalbin - will need a change
- 
+
+# The $poplocal tree
+
+The `$poplocal` tree is used for system-wide extensions to the base installation. This tree is much less elaborate than the base. GetPoplog has a different default location for this tree, as explained [here](https://github.com/GetPoplog/Seed/wiki/A-new-default-for-$poplocal). GetPoplog also places `$poplocalbin` within this tree.
+
+```
+$PREFIX/                                - prefix
+    poplocal                            - home [*]
+        local                           - content
+            init.p
+            vedinit.p
+            auto/                       - $poplocalauto
+            psv/                        - $poplocalbin [*]
+```
+
+N.B. As part of GetPoplog, we plan to flesh out this structure a little bit more to include `lib` and `help` folders at least. Further expansion will wait until we tackle standardising packages.
+
+# The personal `$poplib` tree
+
+This is the most reduced of the trees. 
+
+```
 $poplib/    <-- ~/.poplog, alter default
     init.p
     vedinit.p

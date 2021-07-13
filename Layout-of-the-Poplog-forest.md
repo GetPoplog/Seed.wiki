@@ -8,11 +8,11 @@ This page describes the current plan for laying out these folders. As we get mor
 
 # The base installation's Poplog-tree
 
-Each tree has three named locations, the _prefix_, the _home_ and the _foot_. The home acts as the parent to one or more versions of the base. So if Poplog is installed in `/opt/poplog` then 
+Each tree has three significant locations. There's no standard names for these so in this document we call them the _prefix_, the _home_ and the _content_. The home acts as the parent to one or more versions of the content. So if Poplog is installed in `/opt/poplog` then 
 
  - the prefix is `/opt`
  - the home is `/opt/poplog`
- - the foot is `/opt/poplog/current_usepop` (there may be multiple bases)
+ - the content is `/opt/poplog/current_usepop` (there may be multiple versions)
 
 The structure of the base Poplog-tree is as follows:
 
@@ -20,7 +20,7 @@ The structure of the base Poplog-tree is as follows:
 $PREFIX                                - prefix
     poplog/                            - home
         current_usepop -> V16
-        V16/                           - foot
+        V16/                           - content (versioned)
             pop/
                 com/...
                 doc/...

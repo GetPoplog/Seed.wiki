@@ -17,7 +17,7 @@ Each tree has three significant locations. There's no standard names for these s
 The structure of the base Poplog-tree is as follows:
 
 ```
-$PREFIX                                - prefix
+$PREFIX                                - prefix, default /opt
     poplog/                            - home
         current_usepop -> V16
         V16/                           - content (versioned)
@@ -48,7 +48,7 @@ $PREFIX                                - prefix
 The `$poplocal` tree is used for system-wide extensions to the base installation. This tree is much less elaborate than the base. GetPoplog has a different default location for this tree, as explained [here](https://github.com/GetPoplog/Seed/wiki/A-new-default-for-$poplocal). GetPoplog also places `$poplocalbin` within this tree.
 
 ```
-$PREFIX/                                - prefix
+$PREFIX/                                - prefix, default /opt
     poplocal                            - home [*]
         local                           - content
             init.p
@@ -64,7 +64,8 @@ N.B. As part of GetPoplog, we plan to flesh out this structure a little bit more
 This is the most reduced of the trees. 
 
 ```
-$poplib/    <-- ~/.poplog, alter default
-    init.p
-    vedinit.p
+$HOME                               - home, prefix not relevant
+    $poplib/                        - content, default ~/.poplog [*]
+        init.p
+        vedinit.p
 ```

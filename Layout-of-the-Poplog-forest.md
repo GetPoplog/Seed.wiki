@@ -6,10 +6,42 @@ The _Poplog-forest_ consists of three "trees" (it's a small forest, admittedly):
 
 This page describes the current plan for laying out these folders. As we get more serious about the package structure, we will almost certainly need to add a 4th tree to our forest for post-install add-ons, so we can cope with installations on read-only systems (e.g. appImage and snap).
 
+# The base installation's Poplog-tree
+
+Each tree has three named locations, the _prefix_, the _home_ and the _foot_. The home acts as the parent to one or more versions of the base. So if Poplog is installed in `/opt/poplog` then 
+
+ - the prefix is `/opt`
+ - the home is `/opt/poplog`
+ - the foot is `/opt/poplog/current_usepop` (there may be multiple bases)
+
+The structure of the base Poplog-tree is as follows:
+
 ```
-$POPLOG_HOME_DIR
-    V16
-    current_usepop -> V16
+$PREFIX                                - prefix
+    poplog/                            - home
+        current_usepop -> V16
+        V16/                           - foot
+            pop/
+                com/...
+                doc/...
+                lib/
+                    auto/...
+                    lib/...
+                    include/...
+                    psv/...            - poplog saved images
+                    <more> 
+                lisp/...               - Common Lisp
+                obj/...
+                packages/...
+                plog/...               - Prolog
+                pml/...                - Standard ML
+                pop/...
+                ref/...
+                src/...
+                teach/...
+                ved/...
+                x/...
+```
  
 $poplocal/  <-- default to $usepop/../../poplocal - will need a change
     local/

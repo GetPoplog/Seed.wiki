@@ -68,12 +68,12 @@ Because we need to store local saved images in `$poplocalbin` and saved images a
 
 # The GetPoplog Preferred Location
 
-Ultimately the [Linux Filesystem Hierarchy Standard](https://refspecs.linuxfoundation.org/FHS_3.0/fhs/index.html) gives insufficient guidance on where local customisations of base applications that have a few architecture-dependent files should be kept. There are two main candidates however:
+Ultimately the [Linux Filesystem Hierarchy Standard](https://refspecs.linuxfoundation.org/FHS_3.0/fhs/index.html) gives insufficient guidance on where local customisations of base applications that have a few architecture-dependent files should be kept. However it is important that the it should be located in an area that requires root access to prevent hijack attacks. There are two main candidates however:
 
  - In `$usepop/../../poplocal` aka `$PREFIX/poplocal`
  - In `/usr/lib/poplocal` or `/usr/local/lib/poplocal` (or use `poplog` rather than `poplocal`)
 
-
+We prefer the first of these. So, for example, where Poplog is installed in `/opt/poplog` the extensions will be installed in `/opt/poplocal`. Our reasons for preferring this location are (1) the two folders are side-by-side visually in most file browsers, which is a good reminder to sysadmins and (2) the `lib` locations are usually used for base installations and would be slightly misleading.
 
 
 

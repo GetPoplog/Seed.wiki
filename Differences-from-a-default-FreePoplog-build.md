@@ -6,3 +6,4 @@ Although GetPoplog closely adheres to the default [FreePoplog](https://www.cs.bh
 
  - The default value of `$poplib` is not `$HOME` but `$HOME/.poplog`. It is conventional for applications to store their per-user configuration in 'dot' files, which avoids cluttering up the view of the home folder. This brings Poplog into line with that convention. Nothing prevents a user from overriding this new default in their `~/.bash_profile` or similar init file.
 
+- There is a new folder `$popcom/noinit` which contains nonwriteable, empty initialisation files (`init.p`, `vedinit.p`, etc). This is used by the `poplog --run` option to ensure that `sysinitcomp` does not run per-user initialisation. In general, `sysinitcomp` is not compatible with using Poplog for scripting. (Unfortunately the `%nort` flag inhibits too many actions.)

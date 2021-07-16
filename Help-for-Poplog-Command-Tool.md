@@ -76,6 +76,22 @@ poplog [OPTION]... (help|teach|doc|ref) [TOPIC]
     If found opens a buffer in the editor and otherwise drops into a REPL.
 
 
+RESTRICTED AND UNRESTRICTED MODE
+
+poplog --run [OPTION]...
+    This option forces the Poplog to use the pre-set defaults for all 
+    environment variables and also to ignore $poplib. This makes it suitable
+    for use in scripts, where the environment is standardised and per
+    user customisation is not enabled. The remaining arguments are processed
+    as usual.
+
+poplog --dev [OPTION]...
+    This option allows Poplog to inherit all existing special environment
+    variables and runs the $poplib/init.p and $poplib/vedinit.p. This is the
+    normal mode for programming in Poplog. It is not normally necessary to
+    supply this option.
+
+
 UTILITY ACTIONS
 
 poplog --help
@@ -88,6 +104,12 @@ poplog env [OPTION]... [-] [NAME=VALUE]... [COMMAND [ARG]...]
 
         % poplog exec env [OPTION]... [-] [NAME=VALUE]... [COMMAND [ARG]...]
 
+poplog [NAME=VALUE]... [COMMAND [ARG]...]
+    Adds/modifies environment variables in the Poplog environment and
+    then processes the remainder of the arguments normally. This avoids
+    the necessity of invoking an 'env' process. It may be useful in
+    combination with the '--run' option.
+
 poplog exec [PROGRAM] [ARG]...
     Runs an arbitrary program in the Poplog environment i.e. with the special
     environment variables and $PATH set up. A typical use of this is
@@ -95,6 +117,11 @@ poplog exec [PROGRAM] [ARG]...
         % poplog exec bash      # Enter a shell to check the $PATH
         > which mkflavours
         /usr/local/poplog/current_usepop/pop/com/mkflavours
+
+poplog shell [OPTIONS] [FILE]
+    Starts a shell in the Poplog environment. The $SHELL environment 
+    variable is used to select the shell to be launched. Arguments are
+    passed to the shell in the normal way.
 
 
 COMPILING AND LINKING WITH POPC

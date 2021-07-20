@@ -97,18 +97,12 @@ UTILITY ACTIONS
 poplog --help
     A special case that shows this usage information.
 
-poplog env [OPTION]... [-] [NAME=VALUE]... [COMMAND [ARG]...]
-    Runs the 'env' command in the Poplog environment, allowing you to 
-    override any environment variables. N.B. the same effect can be
-    achieved by 
-
-        % poplog exec env [OPTION]... [-] [NAME=VALUE]... [COMMAND [ARG]...]
-
 poplog [NAME=VALUE]... [COMMAND [ARG]...]
-    Adds/modifies environment variables in the Poplog environment and
-    then processes the remainder of the arguments normally. This avoids
-    the necessity of invoking an 'env' process. It may be useful in
-    combination with the '--run' option.
+    Adds/modifies environment variables in the Poplog environment for the
+    duration of COMMAND and processes the remainder of the arguments normally. 
+    Note: these bindings will correctly override the default bindings 
+    established by the `--run` option. This is achieved by running them after
+    the default bindings are set up.
 
 poplog exec [PROGRAM] [ARG]...
     Runs an arbitrary program in the Poplog environment i.e. with the special
@@ -133,5 +127,6 @@ poplog poplibr [OPTION] [W-LIBRARY] [W-FILE]...
     help on these commands.
 
         % poplog help popc
+
 ```
 

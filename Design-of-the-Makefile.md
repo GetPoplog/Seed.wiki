@@ -6,7 +6,7 @@ It is intended to operate in several "pre-build" scenarios:
 
 * Where the Seed repo has been cloned (or downloaded) along with its supporting scripts. No pre-build step is required: `make build`
 * Where the set of resources have been downloaded in advance: `make download && make build`
-* Where the Seed, Base, Docs and Corepops repo have been cloned together. In this case we acquire the set of build resources from the others repos: `make use-repos && make build`
+* Where the Seed, Base and Corepops repo have been cloned together. In this case we acquire the set of build resources from the others repos: `make use-repos && make build`
 
 In each case, the Makefile supports the following targets:
 

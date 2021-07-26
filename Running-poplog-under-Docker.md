@@ -30,6 +30,7 @@ We believe we can work around the need for READ_IMPLIES_EXEC, insofar that we ca
    - 0x0x0020008, UNAME26|PER_LINUX32
  - We need to add to this the following:
    - 0x0440000, READ_IMPLIES_EXEC|ADDR_NO_RANDOMIZE
+ - For each release we automatically generate a minimally relaxed profile for use with Poplog. As we have made no official releases yet, there is a [temporary wiki page](seccomp-profile-for-Poplog) for your convenience. We will replace this with a better pointer once we're up  and running.
 
 
    

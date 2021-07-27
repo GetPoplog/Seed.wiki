@@ -98,3 +98,6 @@ With our `composeAll` function this is now quite trivial:
 :
 ```
 
+## Next Step
+
+ * [Code Planting Tutorial Step 3](Code-Planting-Tutorial-Part-3)

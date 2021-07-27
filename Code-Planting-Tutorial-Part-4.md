@@ -30,7 +30,7 @@ At this point we're ready to take on a more challenging example and one that's m
 We will start from the position where we have a tree-like representation of the query in memory. To keep it easy to follow, I am going to use nested lists for this. Here's the representation:
 
  - Properties will have been mapped into a procedure that takes a record and returns a value
- - An equality of a property P to a value V is `[ = ^P ^V ]`, other operators are `<`, `>`, `<=`, `>=`
+ - An equality of a property P to a value V is `[ = ^P ^V ]`, other operators are `<`, `>`, `<=`, `>=` and `/=`
  - T _and_ U is the list `[ and ^T ^U ]`
  - T _or_ U is the list `[ or ^T ^U ]`
 
@@ -44,6 +44,8 @@ Then we recursively compile the query-tree, compiling each part into a boolean e
 - We will call properties directly using `sysCALLQ` that allows us to invoke procedure values directly.
 - We will translate operators into simple calls of the corresponding Pop-11 variables.
 - We will use `sysAND` and `sysOR` to implement `and` and `or`, recursively compiling the left and right sides in the natural way. Because they are compiled in such a similar way we will parameterise a single short-circuit helper procedure.
+
+## Code
 
 Our entry point will be `plantQueryTree`, which will do that pop into "the_record".
 ```
@@ -62,7 +64,7 @@ define plantQTree( tree ); lvars tree;
         plantShortCircuit( sysAND, args.dest.hd )
     elseif op == "or" then
         plantShortCircuit( sysOR, args.dest.hd )
-    elseif member( op, [ = < > <= >= ] ) then
+    elseif member( op, [ = < > <= >= /= ] ) then
         plantComparison( op, args.dest.hd )
     else
         mishap( 'Unknown operator', [ ^op ] )
@@ -99,6 +101,84 @@ define plantComparison( op, property, value );
 enddefine;
 ```
 
+And that's it.
 
+## Put it all together
+
+We'll bring all the code together for this example:
+```
+define buildNewProcedure( code_planter ); lvars procedure code_planter;
+    procedure();
+        sysPROCEDURE( false, 0 );
+        code_planter();
+        sysPUSHQ( sysENDPROCEDURE() );
+        sysEXECUTE()
+    endprocedure.sysCOMPILE    
+enddefine;
+
+;;; Forward declaration.
+vars procedure plantQTree;
+
+define plantShortCircuit( shortCircuit, T, U ); lvars procedure shortCircuit; lvars T, U;
+    lvars done_label = sysNEW_LABEL();
+    plantQTree( T );
+    shortCircuit( done_label );
+    plantQTree( U );
+    sysLABEL( done_label );
+enddefine;
+
+define plantComparison( op, property, value );
+    sysPUSH( "the_record" );
+    sysCALLQ( property );
+    sysPUSHQ( value );
+    sysCALL( op );
+enddefine;
+
+define plantQTree( tree ); lvars tree;
+    lvars ( op, args ) = tree.dest;
+    if op == "and" then
+        plantShortCircuit( sysAND, args.dest.hd )
+    elseif op == "or" then
+        plantShortCircuit( sysOR, args.dest.hd )
+    elseif member( op, [ = < > <= >= /= ] ) then
+        plantComparison( op, args.dest.hd )
+    else
+        mishap( 'Unknown operator', [ ^op ] )
+    endif
+enddefine;
+
+define plantQueryTree( tree ); lvars tree;
+    buildNewProcedure(
+        procedure();
+            sysLVARS( "the_record", 0 );             ;;; declare our single variable.
+            sysPOP( "the_record" );                  ;;; and assign it from the stack.
+            plantQTree( tree );                      ;;; then compile the tree, knowing the variable is bound
+        endprocedure
+    )
+enddefine;
+```
+
+And here's some simple test data:
+```
+vars example_tree = (
+    [ and 
+        [ and
+            [ >= ^identfn 3 ]     ;;; x >= 3
+            [ <= ^identfn 8 ]     ;;; x <= 8
+        ]
+        [ = ^(nonop &&(%1%)) 1 ]  ;;; must be odd, n.b. && is bitwise AND
+    ]
+);
+```
+
+And here's an interactive session trying out the compiled query on the list of single-digit numbers, successfully finding the odd digits between 3 and 8:
+```
+: lvars queryp = plantQueryTree( example_tree );
+: lvars i; for i in [ 0 1 2 3 4 5 6 7 8 9 ] do if queryp(i) then i => endif endfor;
+** 3
+** 5
+** 7
+:
+```
 
 

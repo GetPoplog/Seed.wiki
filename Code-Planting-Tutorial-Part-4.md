@@ -22,7 +22,6 @@ sysLABEL( done_label );                       ;;; done_label:
 
 ## Example: Compiling a query-tree
 
-
 ### The Scenario
 
 At this point we're ready to take on a more challenging example and one that's more realistic in terms of when we use code-planting. The scenario that we will develop is a _query-tree_. This particular scenario crops up quite often in the kind of web-applications that I have worked on over the past ten years, where an administrator can configure a complex data filter on a table of records involving and/or/not and various comparisons. We won't do the whole problem because this is only a tutorial but we will just concentrate on turning this query tree into a filter that can be applied to a single record.
@@ -45,7 +44,7 @@ Then we recursively compile the query-tree, compiling each part into a boolean e
 - We will translate operators into simple calls of the corresponding Pop-11 variables.
 - We will use `sysAND` and `sysOR` to implement `and` and `or`, recursively compiling the left and right sides in the natural way. Because they are compiled in such a similar way we will parameterise a single short-circuit helper procedure.
 
-## Code
+### Code
 
 Our entry point will be `plantQueryTree`, which will do that pop into "the_record".
 ```
@@ -103,7 +102,7 @@ enddefine;
 
 And that's it.
 
-## Put it all together
+### Put it all together
 
 We'll bring all the code together for this example:
 ```
@@ -180,5 +179,33 @@ And here's an interactive session trying out the compiled query on the list of s
 ** 7
 :
 ```
+
+# Reflection - what did this accomplish?
+
+The first question is whether code-planting was essential to implement this? And the answer is plainly no. In fact a moment's reflection should convince you that code-planting cannot extend the power of the abstract machine - because we can always simulate it! And here's a naive alternative implementation:
+
+```
+define evalQuery( the_record, tree ); lvars the_record, tree;
+    lvars ( op, arg1, arg2 ) = tree.dest.dest.hd;
+    if op == "and" then
+        evalQuery( the_record, arg1 ) and evalQuery( the_record, arg2 )
+    elseif op == "or" then
+        evalQuery( the_record, arg1 ) or evalQuery( the_record, arg2 )
+    elseif member( op, [ = < > <= >= /= ] ) then
+        valof( op )( arg1( the_record ), arg2 )
+    else
+        mishap( 'Unknown operator', [ ^op ] )
+    endif
+enddefine;
+```
+
+So the next question is whether our code-planting version is faster and/or more compact? Well, assuming we apply this procedure to a reasonably large data (otherwise we don't care about performance anyway) then is clearly much faster than the naive alternative. That is because it avoids the overhead of destructuring the tree and the runtime dispatch on the operator symbols. And the native implementation is much worse than you might think because of the expression `[ = < > <= >= /= ]` constructs the 6-element list each time!
+
+But would it be possible to write an equally efficient version without code-planting? That's a good question! Can you can come up with a solution that is as good as the code-planting version just using normal functional-programming techniques? When you have picked your answer, turn here to find out more TO BE COMPLETED. ;)
+
+The third and final question is whether our code-planting version is a readable and maintainable way to achieve good performance? To a degree this is subjective, of course. But the abstract machine instructions are easy to understand and compose well together and by emitting to a hidden code-stream, rather like printing to a file, it avoids the complication of passing partially built objects around. So, for a good variety of problems, this Builder-like pattern is effective.
+
+All of which brings us to the following position, which is that code-planting is the heavy-duty powertool in our toolbox. It is reasonably straightforward to drive and, with a little care, delivers the best performance that Poplog is capable of. And though we can often get good enough performance through composition with higher-order procedures, code-planting is often a simpler answer and always at least as efficient.
+
 
 

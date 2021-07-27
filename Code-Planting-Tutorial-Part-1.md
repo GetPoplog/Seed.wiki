@@ -19,7 +19,7 @@ sysPUSH( "x" );                 ;;; and again
 sysENDPROCEDURE() -> result;
 ```
 
-But this isn't an ordinary Builder pattern as these code-planting methods operate on hidden variables. And we gain access to these by operating inside a context-setting function called sysCOMPILE and we cause the generated code to be executed with sysEXECUTE(). So our actual code needs to be wrapped up like this:
+But this isn't an ordinary Builder pattern as these code-planting methods operate on hidden variables. And we can only access these indirectly by operating inside a context-setting function called sysCOMPILE and we cause the generated code to be executed with sysEXECUTE(). So our actual code needs to be wrapped up like this:
 ```
 define create_proc();
     sysCOMPILE(                             ;;; Localises the hidden variables and calls the procedure

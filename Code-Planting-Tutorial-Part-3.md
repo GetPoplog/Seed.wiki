@@ -28,7 +28,7 @@ It is worth noticing that if this was just an `if E then S endif` expression the
 ```
 lvars endif_label = sysNEW_LABEL();           
 plantCodeFor( E );                            ;;;   E
-sysIFNOT( else_label );                       ;;;   IFNOT goto else_label
+sysIFNOT( endif_label );                      ;;;   IFNOT goto endif_label
 plantCodeFor( S );                            ;;;   S1
 sysLABEL( endif_label );                      ;;; endif_label:
 ```
@@ -36,8 +36,8 @@ sysLABEL( endif_label );                      ;;; endif_label:
 We can try to capture this by writing a `plantIfThenElse` function, which suppresses the 'else' part if `S2` is `false`.
 ```
 define plantIfThenElse( E, S1, S2 ); lvars E, S1, S2;
-    lvars else_label = sysNEW_LABEL();
-    lvars endif_label = sysNEW_LABEL();           
+    lvars endif_label = sysNEW_LABEL();    
+    lvars else_label = S2 and sysNEW_LABEL() or endif_label;
     plantCodeFor( E );                            ;;;   E
     sysIFNOT( else_label );                       ;;;   IFNOT goto else_label
     plantCodeFor( S1 );                           ;;;   S1
@@ -49,6 +49,58 @@ define plantIfThenElse( E, S1, S2 ); lvars E, S1, S2;
     sysLABEL( endif_label );                      ;;; endif_label:
 enddefine;
 ```
+
+## Chained if-then-elseif-then ...
+
+LISP can express a chain of if-then-else's rather neatly using COND, which takes an arbitrary number of if-then pairs and an optional-else part. It chains along the if-then pairs and if none of them are true executes the optional-else (or does nothing). Let's see how we can implement that efficiently. 
+
+The basic pattern for `(COND E1 S1 E2 S2 ... S_ELSE)` looks like this:
+```
+  E1
+  IFNOT goto E2_label
+  S1
+  GOTO endif_label
+E2_label: 
+
+  E2
+  IFNOT goto E3_label
+  S2
+  GOTO endif_label
+E3_label:
+
+  S_ELSE
+
+endif_label:
+```
+
+And let's put this into code:
+```
+define plantCond( cond_list ); lvars cond_list;
+    lvars endif_label = sysNEW_LABEL();
+    until cond_list.isnull do
+        lvars Ei = cond_list.dest -> cond_list;
+        if cond_list.isnull then
+            ;;; Ei is S_ELSE
+            plantCodeFor( Ei );            
+        else
+            lvars Si = cond_list.dest -> cond_list;
+            plantCodeFor( Ei );
+            lvars next_label = sysNEW_LABEL();
+            sysIFNOT( next_label );
+            plantCodeFor( Si );
+            sysGOTO( endif_label );
+            sysLABEL( next_label );
+        endif
+    enduntil;
+    sysLABEL( endif_label );
+enddefine;
+```
+
+
+
+
+
+
 
 
 ## Short-circuit logic

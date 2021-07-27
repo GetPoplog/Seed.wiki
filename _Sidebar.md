@@ -1,6 +1,7 @@
 **Get Started**
 - [Home](Home)
-- [The poplog command](Help-for-Poplog-Command-Tool)
+- [The `poplog` command](Help-for-Poplog-Command-Tool)
+- [Learn Poplog](Learning-Materials)
 
 **Docker**
 - [Running Poplog under Docker](Running-poplog-under-Docker)

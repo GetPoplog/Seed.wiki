@@ -13,7 +13,7 @@ The core of what we need looks like this - and it is fairly easy to follow.
 ```
 sysPROCEDURE( false, 1 );       ;;; false means no name (props) and it takes 1 argument.
 sysLVARS( "x", 0 );             ;;; declare an lvar -x-
-sysPOP( "x" );                  ;;; and set it to the top value of the stack
+sysPOP( "x" );                  ;;; and pop the top value of the stack into -x-
 sysPUSH( "x" );                 ;;; push -x- onto the stack
 sysPUSH( "x" );                 ;;; and again
 sysENDPROCEDURE() -> result;

@@ -42,7 +42,7 @@ We will recursively descend the tree, compiling each part into a boolean express
 
 - We will call properties directly using `sysCALLQ` that allows us to invoke procedure values directly.
 - We will translate operators into simple calls of the corresponding Pop-11 variables.
-- We will use `sysAND` and `sysOR` to implement `and` and `or`, recursively compiling the left and right sides in the natural way.
+- We will use `sysAND` and `sysOR` to implement `and` and `or`, recursively compiling the left and right sides in the natural way. Because they are compiled in such a similar way we will parameterise a single short-circuit helper procedure.
 
 So our first task is to determine which case we have and dispatch to helper procedures:
 ```
@@ -60,7 +60,24 @@ define plantQTree( tree ); lvars tree;
 enddefine;
 ```
 
+The `plantShortCircuit` procedure is a simple rewrite of the templates shown above:
+```
+define plantShortCircuit( shortCircuit, T, U ); lvars procedure shortCircuit; lvars T, U;
+    lvars done_label = sysNEW_LABEL();
+    plantQTree( T );
+    shortCircuit( done_label );
+    plantQTree( U );
+    sysLABEL( done_label );
+enddefine;
+```
 
+Compiling a comparison such as [ = ^doIt 99 ] needs to be translated into something like this pseudo-assembler:
+```
+PUSH the_record
+CALLQ the value of doIt
+PUSHQ 99
+CALL =
+```
 
 
 

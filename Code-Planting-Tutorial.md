@@ -37,10 +37,10 @@ define create_proc();
 enddefine;
 ```
 
-As you can see, code-planting is quite verbose but easy enough to follow. Let's see what happens when we use our procedure. 
+As you can see, code-planting is quite verbose but the core of it is easy enough to follow. And here's our newly created procedure doing what we wanted.
 ```
 : create_proc()( 999 ) =>
 ** 999 999
 : 
 ```
-And so it worked exactly as hoped for.
+

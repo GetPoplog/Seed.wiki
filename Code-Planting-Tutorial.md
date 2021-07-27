@@ -22,7 +22,7 @@ sysENDPROCEDURE() -> result;
 But this isn't an ordinary Builder pattern as these code-planting methods operate on hidden variables. And we gain access to these by operating inside a context-setting function called sysCOMPILE and we cause the generated code to be executed with sysEXECUTE(). So our actual code needs to be wrapped up like this:
 ```
 define create_proc();
-    sysCOMPILE(
+    sysCOMPILE(                             ;;; sysCOMPILE localises the hidden variables and calls the procedure
         procedure();
             sysPROCEDURE( false, 1 );       ;;; false means no name (props) and it takes 1 argument.
             sysLVARS( "x", 0 );             ;;; declare an lvar -x-

@@ -11,16 +11,16 @@ Let's look at how we model an `if E then S1 else S2 endif` expression. We will n
  - conditionally branch using `sysIFNOT(label)`, which jumps to `label` if the top of the stack is `false`
  - and unconditionally branch to a label using `sysGOTO(label)`
 
-Putting these together, we will have code a bit like this - the comments are in pseudo-assembler and hopefully clarify what is happening. And to temporarily draw a veil over the representation of expressions, we will just assume that E, S1 and S2 are callable objects that plant code:
+Putting these together, we will have code a bit like this - the comments are in pseudo-assembler and hopefully clarify what is happening. And to temporarily draw a veil over the representation of expressions, we will just assume that `plantCodeFor` is a function that generates code for expressions such as E, S1 and S2.
 ```
 lvars else_label = sysNEW_LABEL();
 lvars endif_label = sysNEW_LABEL();           
-E();                                          ;;;   E
+plantCodeFor( E );                            ;;;   E
 sysIFNOT( else_label );                       ;;;   IFNOT goto else_label
-S1();                                         ;;;   S1
+plantCodeFor( S1 );                           ;;;   S1
 sysGOTO( endif_label );                       ;;;   GOTO endif_label
 sysLABEL( else_label );                       ;;; else_label:
-S2();                                         ;;;   S2
+plantCodeFor( S2 );                           ;;;   S2
 sysLABEL( endif_label );                      ;;; endif_label:
 ```
 

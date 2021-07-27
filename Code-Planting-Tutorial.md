@@ -44,3 +44,10 @@ As you can see, code-planting is quite verbose but the core of it is easy enough
 : 
 ```
 
+## Further Reading
+
+  * The full code-planting interface is described in [REF VMCODE](https://raw.githubusercontent.com/GetPoplog/Base/main/pop/ref/vmcode). Start with section 7 and, if that makes sense, continue onto sections 8 and 9.
+
+## Next Step
+
+ * [Code Planting Tutorial Step 2]()

@@ -18,7 +18,7 @@ define composeAll( varlist ); lvars varlist;
 enddefine;
 ```
 
-The key code-planting function that we need is `sysCALL(wordarg)`. The _wordarg_ part is typically just a [word](https://raw.githubusercontent.com/GetPoplog/Base/main/pop/ref/words) and that's all we need for this example. The core of our code will iterate over the varlist and sysCALL each in turn. So all we need is this:
+The key code-planting function that we need is `sysCALL(wordarg)`. The _wordarg_ part is typically just a [word](https://raw.githubusercontent.com/GetPoplog/Base/main/pop/ref/words) and that's all we need for this example. The core of our code will iterate over the varlist and sysCALL each in turn. We will use the built-in `applist` procedure for applying a procedure to each member of a list in turn. So all we need is this:
 ```
 applist( varlist, sysCALL );
 ```

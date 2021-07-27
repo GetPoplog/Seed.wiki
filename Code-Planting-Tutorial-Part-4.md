@@ -38,11 +38,21 @@ We will start from the position where we have a tree-like representation of the 
 
 ### The Strategy
 
-We will recursively descend the tree, compiling each part into a boolean expression.
+We will generate a procedure with a single argument called "the_record". This will be popped off the stack as the first activity.
+Then we recursively compile the query-tree, compiling each part into a boolean expression that can access "the_record".
 
 - We will call properties directly using `sysCALLQ` that allows us to invoke procedure values directly.
 - We will translate operators into simple calls of the corresponding Pop-11 variables.
 - We will use `sysAND` and `sysOR` to implement `and` and `or`, recursively compiling the left and right sides in the natural way. Because they are compiled in such a similar way we will parameterise a single short-circuit helper procedure.
+
+Our entry point will be `plantQueryTree`, which will do that pop into "the_record".
+```
+define plantQueryTree( tree ); lvars tree;
+    sysLVARS( "the_record", 0 );             ;;; declare our single variable.
+    sysPOP( "the_record" );                  ;;; and assign it from the stack.
+    plantQTree( tree );                      ;;; then compile the tree, knowing the variable is bound
+enddefine;
+```
 
 So our first task is to determine which case we have and dispatch to helper procedures:
 ```
@@ -73,12 +83,21 @@ enddefine;
 
 Compiling a comparison such as [ = ^doIt 99 ] needs to be translated into something like this pseudo-assembler:
 ```
-PUSH the_record
-CALLQ the value of doIt
-PUSHQ 99
-CALL =
+PUSH the_record           ;;; the_record is a variable, so we access it via sysPUSH
+CALLQ the value of doIt   ;;; we have mapped doIt to a procedure value, so we sysCALLQ it
+PUSHQ 99                  
+CALL =                    ;;; the operator is a word, so we use sysCALL not sysCALLQ
 ```
 
+So this becomes:
+```
+define plantComparison( op, property, value );
+    sysPUSH( "the_record" );
+    sysCALLQ( property );
+    sysPUSHQ( value );
+    sysCALL( op );
+enddefine;
+```
 
 
 

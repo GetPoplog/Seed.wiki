@@ -75,7 +75,7 @@ endif_label:
 
 And let's put this into code. It's a simple enough pattern. There's an idiomatic use of `dest` that returns both the head and tail of a list to walk the `cond_list` in pairs, carefully managing the else case.
 ```
-define plantCond( cond_list ); lvars cond_list;
+define plantCondList( cond_list ); lvars cond_list;
     lvars endif_label = sysNEW_LABEL();
     until cond_list.isnull do
         lvars Ei = cond_list.dest -> cond_list;

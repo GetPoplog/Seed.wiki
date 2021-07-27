@@ -83,7 +83,7 @@ CALL rev
 CALL <>
 ```
 
-Unfortunately there's no duplicate built-in in Pop-11. But there is a neat code-planting procedure called `sysPUSHS(dummy)` that plants code to duplicate the top item of the stack; the dummy argument is discarded and only provide for regularity with similar procedures. So instead we will plant this:
+Unfortunately there's no duplicate built-in in Pop-11. But there is a neat code-planting procedure called `sysPUSHS(dummy)` that plants code to duplicate the top item of the stack; the dummy argument is discarded and only there for regularity with similar procedures. So instead we will plant this:
 ```
 PUSHS false
 CALL rev

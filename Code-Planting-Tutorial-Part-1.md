@@ -50,4 +50,4 @@ As you can see, code-planting is quite verbose but the core of it is easy enough
 
 ## Next Step
 
- * [Code Planting Tutorial Step 2](Code-Planting-Tutorial-Step-2)
+ * [Code Planting Tutorial Step 2](Code-Planting-Tutorial-Part-2)

@@ -77,9 +77,9 @@ And let's put this into code. It's a simple enough pattern. There's an idiomatic
 ```
 define plantCondList( cond_list ); lvars cond_list;
     lvars endif_label = sysNEW_LABEL();
-    until cond_list.isnull do
+    until null( cond_list ) do
         lvars Ei = cond_list.dest -> cond_list;
-        if cond_list.isnull then
+        if null( cond_list ) then
             ;;; Ei is S_ELSE
             plantCodeFor( Ei );            
         else

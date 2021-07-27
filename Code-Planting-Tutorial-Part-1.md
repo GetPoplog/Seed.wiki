@@ -12,7 +12,7 @@ endprocedure;
 The core of what we need looks like this - and it is fairly easy to follow.
 ```
 sysPROCEDURE( false, 1 );       ;;; false means no name, 1 means it should take 1 argument.
-sysLVARS( "x", 0 );             ;;; declare an lvar -x-
+sysLVARS( "x", 0 );             ;;; declare an lvar -x-, the 0 just means it is an ordinary identifier
 sysPOP( "x" );                  ;;; and pop the top value of the stack into -x-
 sysPUSH( "x" );                 ;;; push -x- onto the stack
 sysPUSH( "x" );                 ;;; and again

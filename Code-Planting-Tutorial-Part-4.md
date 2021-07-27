@@ -22,4 +22,47 @@ sysLABEL( done_label );                       ;;; done_label:
 
 ## Example: Compiling a query-tree
 
-At this point we're ready to take on a more challenging example and one that's more realistic in terms of when we use code-planting. The scenario that we will develop is a _query-tree_. This particular scenario crops up quite often in the kind of web-applications that I have worked on over the past ten years, where an administrator can configure a complex data filter on a table of records involving and/or/not and various comparisons.e
+
+### The Scenario
+
+At this point we're ready to take on a more challenging example and one that's more realistic in terms of when we use code-planting. The scenario that we will develop is a _query-tree_. This particular scenario crops up quite often in the kind of web-applications that I have worked on over the past ten years, where an administrator can configure a complex data filter on a table of records involving and/or/not and various comparisons. We won't do the whole problem because this is only a tutorial but we will just concentrate on turning this query tree into a filter that can be applied to a single record.
+
+We will start from the position where we have a tree-like representation of the query in memory. To keep it easy to follow, I am going to use nested lists for this. Here's the representation:
+
+ - Properties will have been mapped into a procedure that takes a record and returns a value
+ - An equality of a property P to a value V is `[ = ^P ^V ]`, other operators are `<`, `>`, `<=`, `>=`
+ - T _and_ U is the list `[ and ^T ^U ]`
+ - T _or_ U is the list `[ or ^T ^U ]`
+
+(The assumption that properties have been mapped to procedures is a big simplification that we make just to keep this example short enough to follow - sorry about that!)
+
+### The Strategy
+
+We will recursively descend the tree, compiling each part into a boolean expression.
+
+- We will call properties directly using `sysCALLQ` that allows us to invoke procedure values directly.
+- We will translate operators into simple calls of the corresponding Pop-11 variables.
+- We will use `sysAND` and `sysOR` to implement `and` and `or`, recursively compiling the left and right sides in the natural way.
+
+So our first task is to determine which case we have and dispatch to helper procedures:
+```
+define plantQTree( tree ); lvars tree;
+    lvars ( op, args ) = tree.dest;
+    if op == "and" then
+        plantShortCircuit( sysAND, args.dest.hd )
+    elseif op == "or" then
+        plantShortCircuit( sysOR, args.dest.hd )
+    elseif member( op, [ = < > <= >= ] ) then
+        plantComparison( op, args.dest.hd )
+    else
+        mishap( 'Unknown operator', [ ^op ] )
+    endif
+enddefine;
+```
+
+
+
+
+
+
+

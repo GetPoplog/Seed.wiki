@@ -8,10 +8,10 @@
 
 **Design**
 - [Differences from FreePoplog](differences-from-a-default-FreePoplog-build)
-- [Default for $poplocal](A-new-default-for-$poplocal)
-- [Design of the Makefile](Design-of-the-Makefile)
-- [Design of the poplog command tool](Design-of-the-Poplog-command-tool)
-- [Design of the VERSION file](Design-of-the-VERSION-file)
+- [Default for `$poplocal`](A-new-default-for-$poplocal)
+- [Design of the `Makefile`](Design-of-the-Makefile)
+- [Design of the `poplog` command tool](Design-of-the-Poplog-command-tool)
+- [Design of the `VERSION` file](Design-of-the-VERSION-file)
 
 **Background Info**
 - [Poplog file system layout](Layout-of-the-Poplog-forest)

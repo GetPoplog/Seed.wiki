@@ -208,4 +208,6 @@ The third and final question is whether our code-planting version is a readable 
 All of which brings us to the following position, which is that code-planting is the heavy-duty powertool in our toolbox. It is reasonably straightforward to drive and, with a little care, delivers the best performance that Poplog is capable of. And though we can often get good enough performance through composition with higher-order procedures, code-planting is often a simpler answer and always at least as efficient.
 
 
+## Next Step
 
+ * [Code Planting Tutorial Step 5](Code-Planting-Tutorial-Part-5)

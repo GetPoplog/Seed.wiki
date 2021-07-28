@@ -81,6 +81,6 @@ Setpop
 CPU TIME: 0.26   GC TIME: 0.0
 ```
 
-As we expect, the naive implementation is about 10x slower than the procedural version on this one example. The procedural version is good but the code-planting version is about twice as fast, which will be due to avoiding the procedural-calling 'plumbing'. 
+As we expect, the naive implementation is about 10x slower than the procedural version on this one example. The procedural version is good but the code-planting version is about twice as fast, which will be due to avoiding the procedural-calling 'plumbing'. That's certainly a significant improvement if the query will be called on a many records.
 
 It's important to draw an appropriately limited conclusion from this single example! What we can say is that the procedural version squeezes out the worst overheads and that code-planting squeezes out the overheads of small-closures calling other small-closures. And we can also say that there are situations where this is likely to be worthwhile. BUT it is easy to imagine another example where the query-tree was calling expensive properties and comparison operations that would dwarf the small overhead of procedural plumbing.

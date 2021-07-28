@@ -6,7 +6,7 @@ _For this tutorial it helps to know that:_
 
   - _Poplog compiles Pop-11 source code into buffers of machine code that are stored in-memory. Adding machine-code to an in-memory buffer is called 'code-planting._
   - _The code-planting functions all have distinctive names like `sysPOP`, `sysCOMPILE` and so on._
-
+  - _Pop-11 end-of-line comments are written like `;;; .....`
 
 
 # Step 1: Getting Started

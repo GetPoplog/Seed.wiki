@@ -2,7 +2,7 @@
 
 _In this tutorial it helps to know:_
 
-  - _That `lvars procedure foo` declares a variable that is constrained to procedural values only (very weak form of type-enforcement)._
+  - _That `lvars procedure foo` declares a variable that is constrained to procedural values only. It is a weak form of type-enforcement._
   - _The `time` macro is available by loading `lib time` and is a simple tool for rough and ready timing tests._
   - _The built-in function `valof`, given the name of a variable, returns the value of that variable. It is a simple form of reflection._
 

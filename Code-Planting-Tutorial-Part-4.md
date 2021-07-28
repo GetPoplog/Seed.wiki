@@ -205,7 +205,7 @@ But would it be possible to write an equally efficient version without code-plan
 
 The third and final question is whether our code-planting version is a readable and maintainable way to achieve good performance? To a degree this is subjective, of course. But the abstract machine instructions are easy to understand and compose well together and by emitting to a hidden code-stream, rather like printing to a file, it avoids the complication of passing partially built objects around. So, for a good variety of problems, this Builder-like pattern is effective.
 
-All of which brings us to the following position, which is that code-planting is the heavy-duty powertool in our toolbox. It is reasonably straightforward to drive and, with a little care, delivers the best performance that Poplog is capable of. And though we can often get good enough performance through composition with higher-order procedures, code-planting is often a simpler answer and always at least as efficient.
+All of which brings us to the following conclusion, which is that code-planting is a heavy-duty powertool in our toolbox. It is reasonably straightforward to drive and, with a little care, delivers the best performance that Poplog is capable of. And though we can often get good enough performance through composition with higher-order procedures, code-planting is often a simpler answer and always at least as efficient.
 
 
 ## Next Step

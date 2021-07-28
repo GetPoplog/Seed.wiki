@@ -201,7 +201,7 @@ enddefine;
 
 So the next question is whether our code-planting version is faster and/or more compact? Well, assuming we apply this procedure to a reasonably large data (otherwise we don't care about performance anyway) then is clearly much faster than the naive alternative. That is because it avoids the overhead of destructuring the tree and the runtime dispatch on the operator symbols. And the native implementation is much worse than you might think because of the expression `[ = < > <= >= /= ]` constructs the 6-element list each time!
 
-But would it be possible to write an equally efficient version without code-planting? That's a good question! Can you can come up with a solution that is as good as the code-planting version just using normal functional-programming techniques? When you have picked your answer, turn here to find out more TO BE COMPLETED. ;)
+But would it be possible to write an equally efficient version without code-planting? That's a good question! Can you can come up with a solution that is as good as the code-planting version just using normal functional-programming techniques? When you have picked your answer, [turn here](Code-Planting-Tutorial-Part-4A) to find out more.
 
 The third and final question is whether our code-planting version is a readable and maintainable way to achieve good performance? To a degree this is subjective, of course. But the abstract machine instructions are easy to understand and compose well together and by emitting to a hidden code-stream, rather like printing to a file, it avoids the complication of passing partially built objects around. So, for a good variety of problems, this Builder-like pattern is effective.
 

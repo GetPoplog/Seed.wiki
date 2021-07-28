@@ -61,6 +61,26 @@ A quick interactive session, using the previously established example shows that
 : 
 ```
 
-## Efficiency
+## Efficiency Comparison
 
-So how does our pure-procedural version stack up against the code-planting version? 
+So how does our pure-procedural version stack up against the code-planting version? Let's look at the three implementations side by side on a particular example.
+
+```
+: vars cp = plantQueryTree( example_tree );
+: vars qp = predicateForQueryTree( example_tree );
+: 
+: time * 10000000 evalQuery( 7, example_tree ).erase;  ;;; Naive implementation
+CPU TIME: 4.82   GC TIME: 3.32
+^C
+Setpop
+: time * 10000000 qp( 7 ).erase;                       ;;; Procedural
+CPU TIME: 0.49   GC TIME: 0.0
+^C
+Setpop
+: time * 10000000 cp( 7 ).erase;                       ;;; Code-planting
+CPU TIME: 0.26   GC TIME: 0.0
+```
+
+As we expect, the naive implementation is about 10x slower than the procedural version on this one example. The procedural version is good but the code-planting version is about twice as fast, which will be due to avoiding the procedural-calling 'plumbing'. 
+
+It's important to draw an appropriately limited conclusion from this single example! What we can say is that the procedural version squeezes out the worst overheads and that code-planting squeezes out the overheads of small-closures calling other small-closures. And we can also say that there are situations where this is likely to be worthwhile. BUT it is easy to imagine another example where the query-tree was calling expensive properties and comparison operations that would dwarf the small overhead of procedural plumbing.

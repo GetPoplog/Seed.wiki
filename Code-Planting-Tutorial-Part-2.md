@@ -1,5 +1,13 @@
 # Step 2: Calling Functions
 
+_For this tutorial it helps to know that:_
+
+  - _`applist( LIST, PROC )` will apply the procedure PROC to each element of LIST in turn, much like `forEach` does in other languages._
+  - _That f(x) and `x.f` mean the same in Pop-11 i.e. `.` is a postfix function-apply._
+  - _Part-apply is written like this `f(% x, y %)` and it creates a closure that will push `x`, push `y` and then call `f`._ 
+
+## The objective
+
 In this tutorial we build a procedure that calls a series of variables, one after the other. This is function composition and a generalisation of the built-in function [pdcomp](https://github.com/GetPoplog/Base/blob/main/pop/lib/auto/pdcomp.p). As input we will take a list of variable names. For example, we will implement this:
 ```
 ;;; The variable -foobar- is bound to a procedure that calls the variable -foo- and then the variable -bar-.

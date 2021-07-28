@@ -1,5 +1,3 @@
-# WORK IN PROGRESS
-
 # Alternative to code-planting
 
 We left hanging the question of whether it was possible to "compile" a query-tree into an efficient procedure without using code-planting. Well, it is possible to do quite a good job using ordinary functional programming techniques - we can certainly eliminate all the run-time lookups.

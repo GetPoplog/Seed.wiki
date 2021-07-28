@@ -2,6 +2,13 @@ One of Poplog's most powerful features is the ability to generate procedures on-
 
 _Pre-requisites: This tutorial is suitable for intermediate level programmers and above. To follow this tutorial you need to have some familiarity with Pop-11. You should know how to define procedures with local variables (lvars), manipulate lists (null, hd, tl, dest, applist), be comfortable with the open stack, the dot-operator `.` as a postfix-apply and also the use of part-apply e.g, `f(% x %)`. It will also be very helpful to understand that Poplog compiles Pop-11 source code into buffers of machine code that are stored in-memory. Adding machine-code into an in-memory buffer is called 'code-planting'._
 
+_For this tutorial it helps to know that:_
+
+  _- Poplog compiles Pop-11 source code into buffers of machine code that are stored in-memory. Adding machine-code to an in-memory buffer is called 'code-planting._
+  _- The code-planting functions all have distinctive names like `sysPOP`, `sysCOMPILE` and so on._
+
+
+
 # Step 1: Getting Started
 
 So let's get started with a very basic example. Let's use code-planting to generate a procedure that duplicates the top item on the stack. If we were to write the code in Pop-11 by hand, then we would probably write something like this:

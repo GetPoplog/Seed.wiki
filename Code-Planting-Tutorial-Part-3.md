@@ -1,6 +1,11 @@
 # Step 3: Labels and Jumps
 
-In this third part, we take a look at how to write conditional code. The underlying model is rather like BASIC or even assembler, where you plant labels in the code-stream and arrange to jump to those labels conditionally or unconditionally. Note that although this is enough to enable you to write loops, there are some extra looping gadgets that are introduced later on, so look out for those.
+In this third part, we take a look at how to write conditional code. The underlying model is rather like BASIC or even assembler, where you plant labels in the code-stream and arrange to jump to those labels conditionally or unconditionally. Note that although this is enough to enable you to write loops, there are some extra looping gadgets that are introduced later on, so look out for those later.
+
+_In this tutorial it helps to know that:_
+
+  - _The function `dest` takes a linked list and returns both the head and tail. _
+  - _A common idiom for stepping down a list is `lvars item = mylist.dest -> mylist;`_
 
 ## Modelling if-then-else-endif
 

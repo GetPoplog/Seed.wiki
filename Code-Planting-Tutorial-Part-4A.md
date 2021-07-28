@@ -51,3 +51,16 @@ define predicateForComparison( op, P, V ); lvars op, V; lvars procedure P;
 enddefine;
 ```
 
+A quick interactive session, using the previously established example shows that it does just what we expect.
+```
+: lvars qp = predicateForQueryTree( example_tree );
+: lvars i; for i in trivial_data do if qp(i) then i => endif endfor;
+** 3
+** 5
+** 7
+: 
+```
+
+## Efficiency
+
+So how does our pure-procedural version stack up against the code-planting version? 

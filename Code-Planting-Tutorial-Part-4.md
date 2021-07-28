@@ -1,13 +1,13 @@
-# Work in Progress - Sorry!
-
 # Step 4: Short-circuit logic
 
 _In this tutorial it helps to know that:_
 
   - _Pop-11 uses words rather than strings to represent symbols. The difference is that words with the same spelling are identical (c.f. interned strings) whereas there can be many copies of a string with a given spelling._
   - _In Pop-11, the inside of lists `[ .... ]` introduces a special context. Lisp programmers will know this as **quasi-quoting**._
-  - Inside a list, identifiers are treated as words and do not have their normal meaning. e.g. `[ cat dog ]` is a list with two words `"cat"` and `"dog"`.
-  - To get the value of a variable into a list, use the `^` operator. e.g. `[ cat ^dog ]` is a list with the word cat followed by the value of the variables `dog`.
+  - _Inside a list, identifiers are treated as words and do not have their normal meaning. e.g. `[ cat dog ]` is a list with two words `"cat"` and `"dog"`._
+  - _To get the value of a variable into a list, use the `^` operator. e.g. `[ cat ^dog ]` is a list with the word cat followed by the value of the variables `dog`._
+
+## Introduction
 
 The `and` and `or` operators are directly implemented by the code-planting procedures `sysAND` and `sysOR`. This is a nice convenience that saves us from inefficient pushing and popping from variables. The formal descriptions of these procedures is quite hard to follow though and I won't list them here. However their usage is very simple and the best way to understand them. This is how to implement `E1 and E2`:
 ```

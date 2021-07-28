@@ -15,7 +15,7 @@ define predicateForQueryTree( tree ); lvars tree;
     elseif op == "or" then
         predicateForOr( L, R )
     elseif member( op, [ = < > <= >= /= ] ) then
-        predicateForComparison( op, args.dest.hd )
+        predicateForComparison( op, L, R )
     else
         mishap( 'Unknown operator', [ ^op ] )
     endif
@@ -50,3 +50,4 @@ define predicateForComparison( op, P, V ); lvars op, V; lvars procedure P;
     endprocedure
 enddefine;
 ```
+

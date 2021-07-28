@@ -4,7 +4,7 @@ In this third part, we take a look at how to write conditional code. The underly
 
 _In this tutorial it helps to know that:_
 
-  - _The function `dest` takes a linked list and returns both the head and tail._
+  - _The built-in function `dest` takes a linked list and returns both the head and tail._
   - _A common idiom for stepping down a list is `lvars item = mylist.dest -> mylist;`_
 
 ## Modelling if-then-else-endif

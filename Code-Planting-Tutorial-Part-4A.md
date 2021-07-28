@@ -1,5 +1,13 @@
 # Alternative to code-planting
 
+_In this tutorial it helps to know:_
+
+  - _That `lvars procedure foo` declares a variable that is constrained to procedural values only (very weak form of type-enforcement)._
+  - _The `time` macro is available by loading `lib time` and is a simple tool for rough and ready timing tests._
+  - _The built-in function `valof`, given the name of a variable, returns the value of that variable. It is a simple form of reflection._
+
+# Introduction
+
 We left hanging the question of whether it was possible to "compile" a query-tree into an efficient procedure without using code-planting. Well, it is possible to do quite a good job using ordinary functional programming techniques - we can certainly eliminate all the run-time lookups.
 
 The key idea is that we write a 'compiling' function that translates each part of the tree into a function of type `T -> bool`, where T is the type of `the_record`. This function will decompose and decode the tree at 'compile' time and return closures with those decoded parts.

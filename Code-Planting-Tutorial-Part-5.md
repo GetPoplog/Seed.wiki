@@ -53,7 +53,7 @@ In order to do this we need to learn the basics about how we interface to the Po
 
 ### Interacting with the token stream
 
-The Pop-11 compiler works by consuming tokens from the variable called [`proglist`](https://raw.githubusercontent.com/GetPoplog/Base/main/pop/ref/proglist). You can directly manipulate `proglist` if you like. But it is more common to use [`itemread()`], which simply takes the next item off `proglist` after checking for macro-expansion. And if we want to check the next item in the input stream is a particular word, we would use [`pop11_need_nextitem(item)`](https://raw.githubusercontent.com/GetPoplog/Base/main/pop/ref/popcompile). So we can fill in quite a bit of our new with just these two:
+The Pop-11 compiler works by consuming tokens from the variable called [`proglist`](https://raw.githubusercontent.com/GetPoplog/Base/main/pop/ref/proglist). You can directly manipulate `proglist` if you like. But it is more common to use [`itemread()`](https://raw.githubusercontent.com/GetPoplog/Base/main/pop/help/itemread), which simply takes the next item off `proglist` after checking for macro-expansion. And if we want to check the next item in the input stream is a particular word, we would use [`pop11_need_nextitem(item)`](https://raw.githubusercontent.com/GetPoplog/Base/main/pop/ref/popcompile). So we can fill in quite a bit of our new with just these two:
 ```
 define syntax let;
     lvars varname = itemread();           ;;; Grab the name from input stream.

@@ -6,6 +6,7 @@ One of the most important uses of code-planting is to extend Pop-11 by adding ne
 
 _For this tutorial it helps to know:_
 
+  - _Assigning to `_` discards the value on top of the stack.
   - _The meanings of syntax descriptors like infix, prefix and postfix (e.g. '+' is infix but '-' is infix and prefix)._
   - _Lists in Pop-11 can be a fixed set of items. But they can also be instantiated on demand and are very useful for representing stream-like-data._
   - _Dynamic localisation (or dlocalisation) is a form of localisation to the duration of a procedure call that is heavily used in Pop-11._
@@ -38,7 +39,8 @@ constant syntax endlet;
 
 So now our problem is to fill in the contents for our `define syntax let`. Overall we are going to plant code that looks a bit like this. The new stuff we are going to learn is marked with (*).
 
-- grab name of variable from the token stream and save it in `varname`. (*)
+- the word "let" will have been removed from the token stream before we start.
+- so we grab name of variable from the token stream and save it in `varname`. (*)
 - declare that variable. We know how to do that: `sysLVARS( varname, 0 )`
 - check the next token is `=` and skip over it. (*)
 - read-and-code-plant for a Pop-11 expression (*)
@@ -51,5 +53,33 @@ In order to do this we need to learn the basics about how we interface to the Po
 
 ### Interacting with the token stream
 
-The Pop-11 compiler works by consuming tokens from the variable called [`proglist`](https://raw.githubusercontent.com/GetPoplog/Base/main/pop/ref/proglist). This is a global variable, which is convenient in the sense that you do not have to worry about passing the token stream around. But it is dynamically localised by the Pop-11 compiler so that you can safely recursively invoke nested calls to the compiler. 
+The Pop-11 compiler works by consuming tokens from the variable called [`proglist`](https://raw.githubusercontent.com/GetPoplog/Base/main/pop/ref/proglist). You can directly manipulate `proglist` if you like. But it is more common to use [`itemread()`], which simply takes the next item off `proglist` after checking for macro-expansion. And if we want to check the next item in the input stream is a particular word, we would use [`pop11_need_nextitem(item)`](https://raw.githubusercontent.com/GetPoplog/Base/main/pop/ref/popcompile). So we can fill in quite a bit of our new with just these two:
+```
+define syntax let;
+    lvars varname = itemread();           ;;; Grab the name from input stream.
+    pop11_need_nextitem( "=" ) -> _;      ;;; Check and remove the "=" sign.
+    ... COMPILE THE EXPRESSION ...
+    pop11_need_nextitem( "in" ) -> _;     ;;; Check and remove the "in" keyword.
+    ... COMPILE THE STATEMENT ...
+    pop11_need_nextitem( "endlet" ) -> _; ;;; Check and remove the "in" keyword.
+enddefine;
+```
 
+### Compiling expressions and statements
+
+As one would expecting, there are procedures for reading-and-compiling both expressions and statements. The ones we will want also include checking the next word.
+
+- `pop11_comp_expr_to(closer)` - reads and compiles a single expression and then checks the next token is `closer`.
+- `pop11_comp_stmnt_seq_to(closer)` - reads and compiles a sequence of statements separated by `;` and then checks the next token is `closer`.
+
+We can plug these into our new syntax word easily enough - and eliminate a couple of calls to `pop11_need_nextitem`.
+```
+define syntax let;
+    lvars varname = itemread();           ;;; Grab the name from input stream.
+    pop11_need_nextitem( "=" ) -> _;      ;;; Check and remove the "=" sign.
+    pop11_comp_expr_to( "in" ) -> _;
+    pop11_comp_stmnt_seq_to( "endlet" ) -> _;
+enddefine;
+```
+
+And that's everything. Time to test it.

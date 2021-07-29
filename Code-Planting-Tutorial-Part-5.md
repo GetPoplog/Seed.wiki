@@ -60,6 +60,8 @@ define syntax let;
     pop11_need_nextitem( "=" ) -> _;      ;;; Check and remove the "=" sign.
     ... COMPILE THE EXPRESSION ...
     pop11_need_nextitem( "in" ) -> _;     ;;; Check and remove the "in" keyword.
+    sysLVARS( varname, 0 );
+    sysPOP( varname );
     ... COMPILE THE STATEMENT ...
     pop11_need_nextitem( "endlet" ) -> _; ;;; Check and remove the "in" keyword.
 enddefine;
@@ -72,14 +74,67 @@ As one would expecting, there are procedures for reading-and-compiling both expr
 - `pop11_comp_expr_to(closer)` - reads and compiles a single expression and then checks the next token is `closer`.
 - `pop11_comp_stmnt_seq_to(closer)` - reads and compiles a sequence of statements separated by `;` and then checks the next token is `closer`.
 
-We can plug these into our new syntax word easily enough - and eliminate a couple of calls to `pop11_need_nextitem`.
+We can plug these into our new syntax word easily enough - and eliminate a couple of calls to `pop11_need_nextitem` at the same time.
 ```
 define syntax let;
     lvars varname = itemread();           ;;; Grab the name from input stream.
     pop11_need_nextitem( "=" ) -> _;      ;;; Check and remove the "=" sign.
     pop11_comp_expr_to( "in" ) -> _;
+    sysLVARS( varname, 0 );
+    sysPOP( varname );
     pop11_comp_stmnt_seq_to( "endlet" ) -> _;
 enddefine;
 ```
 
+### Adding a lexical scope
+
+There is one more wrinkle, which is that in functional languages the `let x = E in S` adds a new lexical scope and makes sure that `E` is evaluated outside of the scope but `x` and `S` are inside. Lexical scopes can be managed using `sysLBLOCK` and `sysENDLBLOCK`. We just need to put these in the right place. `sysLBLOCK` also needs to know whether or not it is being used at top-level (immediate execute level), which we can satisfy using the variable [`popexecute`](https://raw.githubusercontent.com/GetPoplog/Base/main/pop/ref/vmcode).
+```
+define syntax let;
+    lvars varname = itemread();           ;;; Grab the name from input stream.
+    pop11_need_nextitem( "=" ) -> _;      ;;; Check and remove the "=" sign.
+    pop11_comp_expr_to( "in" ) -> _;
+    sysLBLOCK( popexecute );              ;;; sysLBLOCK needs to know if it is top-level or not.
+    sysLVARS( varname, 0 );
+    sysPOP( varname );
+    pop11_comp_stmnt_seq_to( "endlet" ) -> _;
+    sysENDLBLOCK();
+enddefine;
+```
+
 And that's everything. Time to test it.
+
+## Testing the implementation
+
+To recap, our implementation looks like this:
+```
+constant syntax endlet;
+define syntax let;
+    lvars varname = itemread();           ;;; Grab the name from input stream.
+    pop11_need_nextitem( "=" ) -> _;      ;;; Check and remove the "=" sign.
+    pop11_comp_expr_to( "in" ) -> _;
+    sysLBLOCK( popexecute );              ;;; sysLBLOCK needs to know if it is top-level or not.
+    sysLVARS( varname, 0 );
+    sysPOP( varname );
+    pop11_comp_stmnt_seq_to( "endlet" ) -> _;
+    sysENDLBLOCK();
+enddefine;
+```
+
+We can try it out at top-level like this:
+```
+: let y = 'foo' in y <> y endlet =>
+** foofoo
+: 
+```
+
+Or nested inside a function like this:
+```
+define repeat4( x ); lvars x;
+    let y = x <> x in y <> y endlet
+enddefine;
+
+: repeat4( 'bar' ) =>
+** barbarbarbar
+:
+```

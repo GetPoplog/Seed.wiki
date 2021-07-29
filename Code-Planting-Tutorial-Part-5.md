@@ -9,9 +9,9 @@ _For this tutorial it helps to know:_
   - _The meanings of syntax descriptors like infix, prefix and postfix (e.g. '+' is infix but '-' is infix and prefix)._
   - _Lists in Pop-11 can be a fixed set of items. But they can also be instantiated on demand and are very useful for representing stream-like-data._
   - _Dynamic localisation (or dlocalisation) is a form of localisation to the duration of a procedure call that is heavily used in Pop-11._
-  - _It is usually applied to global variables and the effect is that, on procedure entry the current value is saved, and on exit the saved value is restored. The net effect is that the value of the variable is localised to the dynamic scope of the procedure - hence the name._
-  - _Dlocalisation can also be applied to active variables such as -[current_directory](https://raw.githubusercontent.com/GetPoplog/Base/main/pop/help/current_directory)- - and many other things._
-  - _Dlocalisation also works with coroutines. For the details see [HELP DLOCAL](https://raw.githubusercontent.com/GetPoplog/Base/main/pop/help/dlocal)._
+      - _It is usually applied to global variables and the effect is that, on procedure entry the current value is saved, and on exit the saved value is restored. The net effect is that the value of the variable is localised to the dynamic scope of the procedure - hence the name._
+      - _Dlocalisation can also be applied to active variables such as -[current_directory](https://raw.githubusercontent.com/GetPoplog/Base/main/pop/help/current_directory)- - and many other things._
+      - _Dlocalisation also works with coroutines. For the details see [HELP DLOCAL](https://raw.githubusercontent.com/GetPoplog/Base/main/pop/help/dlocal)._
   
 
 ## Problem - add `let` syntax to Pop-11

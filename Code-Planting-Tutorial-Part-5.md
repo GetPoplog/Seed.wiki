@@ -1,3 +1,5 @@
+# WORK IN PROGRESS
+
 # Extending Pop-11 Syntax using Code-planting 
 
 One of the most important uses of code-planting is to extend Pop-11 by adding new 'syntax words'. In this part we will introduce the basic mechanism and in the follow-up article we will use it to serious effect and implement [Python-like generators](https://wiki.python.org/moin/Generators). 

@@ -7,6 +7,7 @@ One of the most important uses of code-planting is to extend Pop-11 by adding ne
 _For this tutorial it helps to know:_
 
   - _The meanings of syntax descriptors like infix, prefix and postfix (e.g. '+' is infix but '-' is infix and prefix)._
+  - _Lists in Pop-11 can be a fixed set of items. But they can also be instantiated on demand and are very useful for representing stream-like-data._
   - _Dynamic localisation (or dlocalisation) is a form of localisation to the duration of a procedure call that is heavily used in Pop-11._
   - _It is usually applied to global variables and the effect is that, on procedure entry the current value is saved, and on exit the saved value is restored. The net effect is that the value of the variable is localised to the dynamic scope of the procedure - hence the name._
   - _Dlocalisation can also be applied to active variables such as -[current_directory](https://raw.githubusercontent.com/GetPoplog/Base/main/pop/help/current_directory)- - and many other things._
@@ -51,3 +52,4 @@ In order to do this we need to learn the basics about how we interface to the Po
 ### Interacting with the token stream
 
 The Pop-11 compiler works by consuming tokens from the variable called [`proglist`](https://raw.githubusercontent.com/GetPoplog/Base/main/pop/ref/proglist). This is a global variable, which is convenient in the sense that you do not have to worry about passing the token stream around. But it is dynamically localised by the Pop-11 compiler so that you can safely recursively invoke nested calls to the compiler. 
+

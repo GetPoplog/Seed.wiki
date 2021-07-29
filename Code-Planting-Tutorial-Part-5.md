@@ -110,13 +110,13 @@ To recap, our implementation looks like this:
 ```
 constant syntax endlet;
 define syntax let;
-    lvars varname = itemread();           ;;; Grab the name from input stream.
-    pop11_need_nextitem( "=" ) -> _;      ;;; Check and remove the "=" sign.
-    pop11_comp_expr_to( "in" ) -> _;
-    sysLBLOCK( popexecute );              ;;; sysLBLOCK needs to know if it is top-level or not.
-    sysLVARS( varname, 0 );
-    sysPOP( varname );
-    pop11_comp_stmnt_seq_to( "endlet" ) -> _;
+    lvars varname = itemread();               ;;; Grab the name from input stream.
+    pop11_need_nextitem( "=" ) -> _;          ;;; Check and remove the "=" sign.
+    pop11_comp_expr_to( "in" ) -> _;          ;;; Compile the expression onto the value stack.
+    sysLBLOCK( popexecute );                  ;;; sysLBLOCK needs to know if it is top-level or not.
+    sysLVARS( varname, 0 );                   ;;; Declare our variable inside the new lexical scope.
+    sysPOP( varname );                        ;;; Assign it the value of our expression.
+    pop11_comp_stmnt_seq_to( "endlet" ) -> _; ;;; Compile the statement with the local binding in force.
     sysENDLBLOCK();
 enddefine;
 ```

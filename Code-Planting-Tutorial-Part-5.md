@@ -6,7 +6,7 @@ One of the most important uses of code-planting is to extend Pop-11 by adding ne
 
 _For this tutorial it helps to know:_
 
-  - _Assigning to `_` discards the value on top of the stack.
+  - _Assigning to `_` discards the value on top of the stack._
   - _The meanings of syntax descriptors like infix, prefix and postfix (e.g. '+' is infix but '-' is infix and prefix)._
   - _Lists in Pop-11 can be a fixed set of items. But they can also be instantiated on demand and are very useful for representing stream-like-data._
   - _Dynamic localisation (or dlocalisation) is a form of localisation to the duration of a procedure call that is heavily used in Pop-11._

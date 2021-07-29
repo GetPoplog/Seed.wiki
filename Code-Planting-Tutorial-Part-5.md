@@ -7,6 +7,10 @@ One of the most important uses of code-planting is to extend Pop-11 by adding ne
 _For this tutorial it helps to know:_
 
   - _The meanings of syntax descriptors like infix, prefix and postfix (e.g. '+' is infix but '-' is infix and prefix)._
+  - _Dynamic localisation (or dlocalisation) is a form of localisation that is heavily used in Pop-11._
+  - _It is usually applied to global variables and the effect is that, on procedure entry the current value is saved, and on exit the saved value is restored. The net effect is that the value of the variable is localised to the dynamic scope of the procedure - hence the name._
+  - _Dlocalisation can also be applied to active variables such as -[current_directory](https://raw.githubusercontent.com/GetPoplog/Base/main/pop/help/current_directory)- - and many other things._
+  
 
 ## Problem - add `let` syntax to Pop-11
 
@@ -28,4 +32,21 @@ We also want to state that `endlet` is a kind of 'punctuation' word. The special
 constant syntax endlet;
 ```
 
+## Strategy
 
+So now our problem is to fill in the contents for our `define syntax let`. Overall we are going to plant code that looks a bit like this. The new stuff we are going to learn is marked with (*).
+
+- grab name of variable from the token stream and save it in `varname`. (*)
+- declare that variable. We know how to do that: `sysLVARS( varname, 0 )`
+- check the next token is `=` and skip over it. (*)
+- read-and-code-plant for a Pop-11 expression (*)
+- assign it to varname. We also know how to do that: `sysPOP( varname )`
+- check the next token is `in` and skip over it (*)
+- read-and-code-plant for a Pop-11 statement (*)
+- check the next token is `endlet` and skip over it. (*)
+
+In order to do this we need to learn the basics about how we interface to the Pop-11 compiler. (You can read all the details in [REF POPCOMPILE](https://raw.githubusercontent.com/GetPoplog/Base/main/pop/ref/popcompile) by the way.)
+
+### Interacting with the token stream
+
+The Pop-11 compiler works by consuming tokens from the variable called [`proglist`](https://raw.githubusercontent.com/GetPoplog/Base/main/pop/ref/proglist). This is a global variable, which is convenient in the sense that you do not have to worry about passing the token stream around. But it is dynamically localised by the Pop-11 compiler so that you can safely recursively invoke nested calls to the compiler. 

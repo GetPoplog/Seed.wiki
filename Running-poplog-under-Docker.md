@@ -7,7 +7,7 @@ $ docker run --security-opt seccomp=/path/to/poplog-seccomp.json -it --name popl
 # apt install ./poplog_16.1-1_amd64.deb
 ```
 
-This uses a custom [seccomp profile](https://docs.docker.com/engine/security/seccomp/) that can be downloaded from [here](https://github.com/GetPoplog/Seed/blob/main/docker/poplog_seccomp.json).
+This uses a custom [seccomp profile](https://docs.docker.com/engine/security/seccomp/), [`poplog-seccomp.json`](https://github.com/GetPoplog/Seed/blob/main/docker/poplog_seccomp.json).
 
 This is somewhat excessive in that it disables a lot of security features. A better approach (uninvestigated) would be to modify the [default security rule](https://github.com/moby/moby/blob/master/profiles/seccomp/default.json) to add the `personality` syscall to the allow list.
 

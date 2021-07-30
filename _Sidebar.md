@@ -18,3 +18,6 @@
 
 **Building Info**
 - [Dependencies](Dependencies)
+
+**Contributor Info**
+- [Release Process](Release-process)

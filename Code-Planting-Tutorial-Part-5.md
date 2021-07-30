@@ -1,5 +1,3 @@
-# WORK IN PROGRESS
-
 # Extending Pop-11 Syntax using Code-planting 
 
 One of the most important uses of code-planting is to extend Pop-11 by adding new 'syntax words'. In this part we will introduce the basic mechanism and in the follow-up article we will use it to serious effect and implement [Python-like generators](https://wiki.python.org/moin/Generators). 
@@ -139,3 +137,11 @@ enddefine;
 ** barbarbarbar
 :
 ```
+
+## Reflection
+
+There are a couple of learning points here that may not be entirely obvious. The first is that Pop-11 can be extended by defining syntax words, even though Pop-11 has a human-friendly syntax rather than Lisp S-expressions or Prolog terms. And writing such extensions is actually fairly simple. And this shows that rich extensibility does not depend on having a [homoiconic syntax](https://en.wikipedia.org/wiki/Homoiconicity). How does it achieve that?
+
+This leads us to the second important observation is that the interface to the Pop-11 compiler is written in terms of procedures that read-and-immediately-plant-code and there is no intermediate syntax tree object. This is clearly a design limitation because it creates difficulties in designing syntax where we want to reorder expressions or even destructure expressions (e.g. pattern matching). 
+
+The advantage of a homoiconic language is that you do not need to explain the syntax tree format, it is self-explanatory. With a human-friendly syntax, the internal representation of the syntax tree is inobvious and needs explaining, greatly complicating the interface. However, because the popcompiler interface bypasses the generation of an intermediate syntax-tree object, the need for having a complex data type to represent it is eliminated. And this is what makes the interface so simple. This is the subtle tradeoff at the heart of this design.

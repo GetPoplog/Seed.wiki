@@ -2,8 +2,9 @@
 
 The Open Build System (OBS) is used to build `.rpm` and `.deb` poplog packages for a variety of distributions. After these have been built, OBS also hosts them for users to download via a repository server.
 
-For users, check out the [instructions for installing from a repo](https://software.opensuse.org/download.html?project=home:willprice&package=poplog)
-For developers, check out the [repo](https://build.opensuse.org/package/show/home:willprice/poplog)
+For users, check out the [instructions for installing from a repo](https://software.opensuse.org/download.html?project=home:willprice&package=poplog).
+
+For developers, check out the [repo](https://build.opensuse.org/package/show/home:willprice/poplog).
 
 
 ## Further info

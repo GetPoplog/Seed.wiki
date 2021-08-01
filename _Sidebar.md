@@ -21,4 +21,4 @@
 
 **Contributor Info**
 - [Release Process](Release-process)
-- [Packaging](OBS)
+- [Packaging](Packaging)

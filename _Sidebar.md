@@ -21,4 +21,4 @@
 
 **Contributor Info**
 - [Release Process](Release-process)
-- [Open Build System](OBS)
+- [Packaging](OBS)

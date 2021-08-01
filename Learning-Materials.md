@@ -3,6 +3,7 @@
 - [Teach file: Learning ved](https://github.com/GetPoplog/Base/blob/main/pop/teach/ved)
 - [The poplog primer (Aaron Sloman)](https://www.cs.bham.ac.uk/research/projects/poplog/primer/)
 - [Book: How to think like a computer scientist, adapted to poplog](http://www.math.uni.wroc.pl/~p-wyk4/thinkCS/thinkCS_1-19.pdf)
+- [Book: POP-11 (Robin Popplestone)](https://www.cs.bham.ac.uk/research/projects/poplog/popbook/popbook.pdf) ([details](https://www.cs.bham.ac.uk/research/projects/poplog/popbook/popbook.html))
 - [University Sussex recommended books on POP-11](http://users.sussex.ac.uk/~bend/aiprog/outlinenode14.html)
 
 ## New Material for Intermediate/Advanced Programmers

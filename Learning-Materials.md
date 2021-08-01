@@ -4,6 +4,7 @@
 - [The poplog primer (Aaron Sloman)](https://www.cs.bham.ac.uk/research/projects/poplog/primer/)
 - [Book: How to think like a computer scientist, adapted to poplog](http://www.math.uni.wroc.pl/~p-wyk4/thinkCS/thinkCS_1-19.pdf)
 - [Book: Paradigms of Programming (Robin Popplestone)](https://www.cs.bham.ac.uk/research/projects/poplog/popbook/popbook.pdf) ([details](https://www.cs.bham.ac.uk/research/projects/poplog/popbook/popbook.html))
+- [Book:  Computers and Thought: A practical Introduction to Artificial Intelligence (Mike Sharples et al)](https://www.cs.bham.ac.uk/research/projects/poplog/computers-and-thought/)
 - [University Sussex recommended books on POP-11](http://users.sussex.ac.uk/~bend/aiprog/outlinenode14.html)
 
 ## New Material for Intermediate/Advanced Programmers

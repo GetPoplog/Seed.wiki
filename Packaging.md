@@ -23,3 +23,4 @@ For developers, check out the [repo](https://build.opensuse.org/package/show/hom
 - [OBS wiki: Debian build info](https://en.opensuse.org/openSUSE:Build_Service_Debian_builds) (info on how OBS builds deb packages)
 - [OBS wiki: AppImage build info](https://en.opensuse.org/openSUSE:Build_Service_AppImage_builds) (info on how to build AppImages on OBS)
 - [OBS source code](https://github.com/openSUSE/obs-build) (if you need to see exactly what OBS is doing)
+- [AppImage docs: building on OBS](https://docs.appimage.org/packaging-guide/hosted-services/opensuse-build-service.html)

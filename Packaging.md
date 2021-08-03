@@ -1,7 +1,12 @@
+# DEBs
+DEBs are built for Ubuntu and Debian. The packaging files are located in `packaging/deb/`.
+
+
 # RPMs
 RPMs are built for CentOS, RHEL, Fedora, and OpenSUSE. The packaging file is located in `packaging/rpm/poplog.spec.tmpl`, this is first run through a preprocessor to inject the current version number before being used to build an RPM.
 
 ## Further info
+* [DEB required files](https://www.debian.org/doc/manuals/maint-guide/dreq.en.html)
 * [RPM packaging guide](https://rpm-packaging-guide.github.io/) (check this out if you're not familiar with building RPMs)
 * [RPM Guide: An introduction to package management](https://jfearn.fedorapeople.org/en-US/RPM/4/html/RPM_Guide/index.html) (another comprehensive guide on packaging for RPM)
 * [RPM macro syntax](https://docs.fedoraproject.org/en-US/Fedora_Draft_Documentation/0.1/html-single/RPM_Guide/index.html) (Fedora's RPM guide has quite good info on different macros)

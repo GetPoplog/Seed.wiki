@@ -12,3 +12,5 @@ We are currently using Jekyll on GitHub pages with a [read-the-docs](https://git
 sort: 2
 ---
 ```
+
+I reviewed a series of alternatives - ReadTheDocs, Docusaurus, MkDocs and Sphinx. The summary was that all of them had some surprisingly unpleasant quality that made them hard to live with. TO BE CONTINUED.

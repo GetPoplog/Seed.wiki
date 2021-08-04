@@ -5,3 +5,4 @@ There are a few steps to the release process currently (which may be automated d
 3. Add changelog entries to `CHANGELOG.yml`.
 4. Commit these changes.
 5. Run `make github-release`. This tags the current HEAD.
+6. Push to origin.

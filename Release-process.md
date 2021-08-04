@@ -4,5 +4,6 @@ There are a few steps to the release process currently (which may be automated d
 2. Edit the `VERSION` file.
 3. Add changelog entries to `CHANGELOG.yml`.
 4. Commit these changes.
-5. Run `make github-release`. This tags the current HEAD.
-6. Push to origin.
+5. Push to origin.
+6. Wait for CircleCI to go green.
+6. Run `make github-release`. This tags the current HEAD.

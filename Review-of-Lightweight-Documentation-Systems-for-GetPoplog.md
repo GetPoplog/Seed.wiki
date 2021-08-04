@@ -6,7 +6,7 @@ Lightweight documentation systems strive to allow developers to document their c
 3. How does a git push trigger a deployment?
 4. Where are the pages hosted?
 
-We are currently using Jekyll on GitHub pages with a [read-the-docs](https://github.com/rundocs/jekyll-rtd-theme). The shortcoming that triggered this review was a lack of control over the auto-generated sidebar. A subsequent check showed that the sort order was controllable through the YAML 'frontmatter'. e.g. 
+We are currently using Jekyll on GitHub pages with a [read-the-docs](https://github.com/rundocs/jekyll-rtd-theme). The shortcoming that triggered this review was a lack of control over the auto-generated sidebar. A subsequent check showed that the sort order was controllable through the [YAML 'frontmatter'](https://jekyllrb.com/docs/front-matter/). e.g. 
 ```
 ---
 sort: 2

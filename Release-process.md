@@ -10,6 +10,6 @@ There are a few steps to the release process currently (which may be automated d
 
 ---
 
-Following this there are a couple of wiki pages that need updating.
+Following this there is a link on the Download pages that needs updating.
 - Fix the AppImage link on https://github.com/GetPoplog/GetPoplog.github.io/blob/main/docs/Download.md
-- If necessary, update the Seed wiki page https://github.com/GetPoplog/Seed/wiki/Help-for-Poplog-Command-Tool
+- Also worth considering: Update the poplog command help page - https://github.com/GetPoplog/Seed/wiki/Help-for-Poplog-Command-Tool

@@ -6,4 +6,10 @@ There are a few steps to the release process currently (which may be automated d
 4. Commit these changes.
 5. Push to origin.
 6. Wait for CircleCI to go green.
-6. Run `make github-release`. This tags the current HEAD.
+7. Run `make github-release`. This tags the current HEAD.
+
+---
+
+Following this there are a couple of wiki pages that need updating.
+- Fix the AppImage link on https://github.com/GetPoplog/GetPoplog.github.io/blob/main/docs/Download.md
+- If necessary, update the Seed wiki page https://github.com/GetPoplog/Seed/wiki/Help-for-Poplog-Command-Tool

@@ -9,8 +9,11 @@ Our definition of done is the set of criteria we need to meet for completing a p
 ## Build-time Tools
 
 - /bin/bash or /bin/sh for shell scripting (not /bin/csh)
-- Widely available filters e.g. sed, grep, etc. If it is in busybox it's fine.
-- Python3 (version 3.7+) for complex scripts
+- Widely available filters e.g. cp, tar, chmod, echo, sed, grep, etc. 
+  - If it is in busybox it's fine. 
+  - Also known to be allowed: GNU make, git, sudo.
+- python (version 3.7+) for complex scripts and pip for installing packages.
+- Any runtime tools, 'cos its a very short list.
 
 
 ## Runtime Tools

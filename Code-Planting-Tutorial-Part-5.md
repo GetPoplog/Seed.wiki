@@ -145,3 +145,8 @@ There are a couple of learning points here that may not be entirely obvious. The
 This leads us to the second important observation is that the interface to the Pop-11 compiler is written in terms of procedures that read-and-immediately-plant-code and there is no intermediate syntax tree object. This is clearly a design limitation because it creates difficulties in designing syntax where we want to reorder expressions or even destructure expressions (e.g. pattern matching). 
 
 The advantage of a homoiconic language is that you do not need to explain the syntax tree format, it is self-explanatory. With a human-friendly syntax, the internal representation of the syntax tree is inobvious and needs explaining, greatly complicating the interface. However, because the popcompiler interface bypasses the generation of an intermediate syntax-tree object, the need for having a complex data type to represent it is eliminated. And this is what makes the interface so simple. This is the subtle tradeoff at the heart of this design.
+
+
+## Next Step
+
+ * [Code Planting Tutorial Step 6](Code-Planting-Tutorial-Part-6)

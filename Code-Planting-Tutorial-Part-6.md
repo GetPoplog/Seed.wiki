@@ -6,6 +6,7 @@ Introduce this is a serious exercise, where we cover the bit about making it an 
 
 _For this tutorial it helps to know:_
  - _How to program with Poplog processes see [REF PROCESS](https://raw.githubusercontent.com/GetPoplog/Base/main/pop/ref/process)_
+ - _Assigning to the discard (underscore) variable `_` will discard the value.
 
 ## Problem 
 
@@ -21,7 +22,7 @@ Explain how we are going to do it. Especially about $poplib and autoloading.
 
 ```
 define lconstant read_revargs() -> revargs;
-    pop11_need_nextitem( "(" ) ->;
+    pop11_need_nextitem( "(" ) -> _;
     lvars revargs = [];
     until pop11_try_nextitem( ")" ) do
         nextif( pop11_try_nextitem( "," ) );
@@ -49,7 +50,7 @@ define :define_form generator;
     sysPUSHQ( 0 );
     sysPUSHQ( 0 );
     sysPROCEDURE( "generator_" <> name, 0 );
-    pop11_comp_stmnt_seq_to( "enddefine" ) ->;
+    pop11_comp_stmnt_seq_to( "enddefine" ) -> _;
     sysPUSHQ( termin );
     sysPUSHQ( sysENDPROCEDURE() );
     sysCALL( "consproc" );

@@ -85,28 +85,6 @@ define lconstant plant_yield_conditionally( if_unless );
     sysLABEL( skip_label );
 enddefine;
 
-define syntax yieldif;
-    dlocal pop_new_lvar_list;
-    pop11_need_nextitem( "(" ) ->;
-    pop11_comp_expr_to( ")" ) ->;
-    lvars skip_label = sysNEW_LABEL();
-    sysIFNOT( skip_label );
-    if pop11_try_nextitem( "(" ) then
-        lvars tmpvar = sysNEW_LVAR();
-        sysCALL( "stacklength" );
-        sysPOP( tmpvar );
-        pop11_comp_expr_to( ")" ) ->;
-        sysCALL( "stacklength" );
-        sysPUSH( tmpvar );
-        sysCALL( "fi_-" );
-        sysCALL( "suspend" );
-    else
-        sysPUSHQ( 0 );
-        sysCALL( "suspend" );
-    endif;
-    sysLABEL( skip_label );
-enddefine;
-
 define syntax yield;
     plant_yield_unconditionally()
 enddefine;

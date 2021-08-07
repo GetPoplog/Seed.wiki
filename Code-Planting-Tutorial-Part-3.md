@@ -186,4 +186,4 @@ Which, unsurprisingly, looks just like the code emitted by our `plantCondList`.
 
 ## Next Step
 
- * [Code Planting Tutorial Step 2](Code-Planting-Tutorial-Part-4)
+ * [Code Planting Tutorial Step 4](Code-Planting-Tutorial-Part-4)

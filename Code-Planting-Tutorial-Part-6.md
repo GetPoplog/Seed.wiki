@@ -19,5 +19,103 @@ Explain how we are going to do it. Especially about $poplib and autoloading.
 
 
 
+```
+define lconstant read_revargs() -> revargs;
+    pop11_need_nextitem( "(" ) ->;
+    lvars revargs = [];
+    until pop11_try_nextitem( ")" ) do
+        nextif( pop11_try_nextitem( "," ) );
+        lvars arg = readitem();
+        if arg.isword then
+            arg :: revargs -> revargs
+        else
+            mishap( 'Invalid parameter', [ ^arg ] )
+        endif
+    enduntil;
+enddefine;
 
+define :define_form generator;
+    lvars name = readitem();
+    lvars revargs = read_revargs();
+    sysSYNTAX( name, "procedure", pop_debugging == false );
+    sysPROCEDURE( name, revargs.length );
+    lvars a;
+    for a in revargs do
+        sysLVARS( a, 0 );
+        sysPOP( a );
+    endfor;
+    sysPUSH( "runproc" );
+    sysPUSH( "popstackmark" );
+    sysPUSHQ( 0 );
+    sysPUSHQ( 0 );
+    sysPROCEDURE( "generator_" <> name, 0 );
+    pop11_comp_stmnt_seq_to( "enddefine" ) ->;
+    sysPUSHQ( termin );
+    sysPUSHQ( sysENDPROCEDURE() );
+    sysCALL( "consproc" );
+    sysCALL( "sysconslist" );
+    sysCALL( "partapply" );
+    sysPASSIGN( sysENDPROCEDURE(), name );
+enddefine;
+```
 
+## Implementing yield
+
+```
+define lconstant plant_yield_unconditionally();
+    dlocal pop_new_lvar_list;
+    pop11_need_nextitem( "(" ) -> _;
+    lvars tmpvar = sysNEW_LVAR();
+    sysCALL( "stacklength" );
+    sysPOP( tmpvar );
+    pop11_comp_expr_to( ")" ) ->;
+    sysCALL( "stacklength" );
+    sysPUSH( tmpvar );
+    sysCALL( "fi_-" );
+    sysCALL( "suspend" );
+enddefine;
+
+define lconstant plant_yield_conditionally( if_unless );
+    pop11_need_nextitem( "(" ) ->;
+    pop11_comp_expr_to( ")" ) ->;
+    lvars sys_IF = if_unless and sysIFNOT else sysIFSO;
+    lvars skip_label = sysNEW_LABEL();
+    sysIFNOT( skip_label );
+    plant_yield_unconditionally();
+    sysLABEL( skip_label );
+enddefine;
+
+define syntax yieldif;
+    dlocal pop_new_lvar_list;
+    pop11_need_nextitem( "(" ) ->;
+    pop11_comp_expr_to( ")" ) ->;
+    lvars skip_label = sysNEW_LABEL();
+    sysIFNOT( skip_label );
+    if pop11_try_nextitem( "(" ) then
+        lvars tmpvar = sysNEW_LVAR();
+        sysCALL( "stacklength" );
+        sysPOP( tmpvar );
+        pop11_comp_expr_to( ")" ) ->;
+        sysCALL( "stacklength" );
+        sysPUSH( tmpvar );
+        sysCALL( "fi_-" );
+        sysCALL( "suspend" );
+    else
+        sysPUSHQ( 0 );
+        sysCALL( "suspend" );
+    endif;
+    sysLABEL( skip_label );
+enddefine;
+
+define syntax yield;
+    plant_yield_unconditionally()
+enddefine;
+
+define syntax yieldif;
+    plant_yield_conditionally( true )
+enddefine;
+
+define syntax yieldunless;
+    plant_yield_conditionally( false )
+enddefine;
+```

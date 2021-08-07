@@ -30,7 +30,7 @@ The search-lists are set-up to respect this structure. For example `vedhelplist`
 
 Only a fool would imagine that this tames search-lists. There is no warning when one search list shadows another and there is no protection against one library masking another and accidentally loading into the wrong project. They are a flexible, practical but flawed method.
 
-# What Gets Installed in $poplocal/local?
+# What Gets Installed in `$poplocal/local`?
 
 The `$poplocal/local` tree is intended to allow an individual or organisation to extend Poplog with additional packages or customisation _as if they were part of the base system_. In other words, the additions here will not just affect a particular user, they will also affect any Poplog script that compiles and/or runs on that system.
 
@@ -38,9 +38,9 @@ This has several implications. The first and simplest is that `$poplocal/local` 
 
 It also means that `$poplocal/local` should not be part of a user's `$HOME` directory. There is an alternative Poplog-tree for user-oriented customisations, namely `$poplib`. But because `$poplocal` is intended to be a system-wide, pervasive, unavoidable customisation that affects all scripts for all users on the system, it has to be located somewhere else. And this also suggests that it has to be off to one side of the main Poplog-tree e.g. `/usr/local/poplocal`.
 
-# Unavailable Locations for $poplocal
+# Unavailable Locations for `$poplocal`
 
-## The default location of $usepop/.. is unavailable
+## The default location of `$usepop/..` is unavailable
 
 Because GetPoplog aims to deliver Poplog in a convenient way, we give particular priority to "1-click" installers such as [snap](https://snapcraft.io/), [appImage](https://appimage.org/) and in the future [FlatPak](https://www.flatpak.org/) and more exotic environments such as [Jupyter](https://jupyter.org/) and [Sandstorm](https://sandstorm.io). And as a general principle we want to minimise the variations between different installations, so that an installation via (say) `snap` is difficult to distinguish from an installation via [`dpkg`](https://en.wikipedia.org/wiki/Dpkg). 
 
@@ -56,13 +56,13 @@ This means that we have to be prepared to accept that the base of the Poplog-tre
 
 This super-structure is also captured as read-only. And it is that capture gives rise to a conflict. It conflicts with the usual default for `$poplocal` being `$usepop/..` since `$poplocal/local` must be writeable. (Of course we could make $poplocal/local a symlink to somewhere else but that barely kicks the can down the road since we immediately ask that somewhere else will be.) And since `$poplocal` must be writeable for a sysadmin, this unfortunately rules out the default location.
 
-## $poplib is inappropriate
+## `$poplib` is inappropriate
 
 The `$poplib` environment variable names a third, under-developed Poplog-tree. This tree is primarily intended for users to customise their Poplog interactive-development experience rather than extend Poplog with additional libraries. There is no pre-defined method for the latter, although it is easy for users to implement roll-your own.
 
 Because `$poplib` defaults to a folder in the user's `$HOME` folder, it varies depending on which user account is running Poplog. Since `$poplocal` is supposed to be a system-wide extension for all accounts, including script accounts, it is inappropriate to use any reference relative to `$poplib`.
 
-## /etc/poplog, /etc/opt/poplog, /usr/share and /usr/local/share are problematic
+## `/etc/poplog`, `/etc/opt/poplog`, `/usr/share` and `/usr/local/share` are problematic
 
 Because we need to store local saved images in `$poplocalbin` and saved images are binary objects, we should not be using any architecture independent location for saved images. Now `$poplocalbin` does not have to be inside `$poplocal` but that is preferred. In addition, `$poplocal` may contain object files, which is the nail in the coffin. None of these architecture-independent folders are appropriate.
 

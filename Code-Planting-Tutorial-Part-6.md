@@ -62,7 +62,7 @@ enddefine;
 ## Implementing yield
 
 ```
-define lconstant plant_yield_unconditionally();
+define syntax yield;
     dlocal pop_new_lvar_list;
     pop11_need_nextitem( "(" ) -> _;
     lvars tmpvar = sysNEW_LVAR();
@@ -81,12 +81,8 @@ define lconstant plant_yield_conditionally( if_unless );
     lvars sys_IF = if_unless and sysIFNOT else sysIFSO;
     lvars skip_label = sysNEW_LABEL();
     sysIFNOT( skip_label );
-    plant_yield_unconditionally();
+    nonsyntax yield();
     sysLABEL( skip_label );
-enddefine;
-
-define syntax yield;
-    plant_yield_unconditionally()
 enddefine;
 
 define syntax yieldif;

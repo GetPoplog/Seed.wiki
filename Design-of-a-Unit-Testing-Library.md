@@ -2,7 +2,11 @@ The main development work of Poplog predates the popularity of unit-testing fram
 
 # uses-unittest TESTS.p
 
-The key idea is to separate unit-tests for a file SOURCE.p into another file (say) TESTS.p. When we compile SOURCE.p the only action taken is to register the link between SOURCE.p and TESTS.p. 
+The key idea is to separate unit-tests for a file SOURCE.p into another file (say) TESTS.p. When we compile SOURCE.p the only action taken is to register the link between SOURCE.p and TESTS.p. This link can be allowed to be a many-to-many relationship; no complications arise from this. We can pick up the filename using `popfilename` - if it is false then `uses-unittest` will have no effect (maybe a warning?).
+
+
+
+# How to clear pre-existing registrations
 
 # pop_debugging
 

@@ -6,7 +6,11 @@ The key idea is to separate unit-tests for a file SOURCE.p into another file (sa
 
 ## Defining a unit test
 
+GOT HERE
 
+## Running Unit Test
+
+The TESTS.p files will be compiled from source each time the tests are run. This means that top-level constants get recalculated on each test and subtle compile-time issues are avoided.
 
 ## ENTER test [FolderPath] RETURN
 

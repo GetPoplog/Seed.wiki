@@ -6,3 +6,24 @@ The key idea is to separate unit-tests for a file SOURCE.p into another file (sa
 
 # pop_debugging
 
+When pop_debugging is `false`, we are very likely to be compiling the code without any intention to use unit tests. If that is the case we do not want to be doing any registrations at all. On the other hand, we might be wanting to unit test the case when pop_debugging is false.
+
+To accommodate that less common case, I propose that registration is controlled an the active variable `pop_unittesting`. 
+
+```
+;;; undef means default to pop_debugging.
+lvars pop_unittesting_backingstore = undef;
+
+define active pop_unittesting;
+    if pop_unittesting_backingstore == undef then pop_debugging
+    else pop_unittesting_backingstore
+    endif
+enddefine;
+
+define updaterof active pop_unittesting( v );
+    v -> pop_unittesting_backingstore
+enddefine;
+```
+
+
+

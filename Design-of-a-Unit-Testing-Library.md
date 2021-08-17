@@ -53,6 +53,8 @@ To run unit tests at the top-level the procedure `run_unittests(path: string, fo
 
 When SOURCE.p is recompiled, we want to clear away old registrations associated with SOURCE.p. This can only be reliably achieved if we can identify a recompilation. To do this, we will modify `sysCOMPILE` so that it has a unique value (an integer) associated with a new dlocalised variable `pop_sysCOMPILE_ID`. That ID is only guaranteed to be unique within a single Poplog process (it will count up from 0).
 
+`sysCOMPILE` is a protected variable, so it is straightforward to redefine it.
+
 # pop_debugging
 
 When pop_debugging is `false`, we are very likely to be compiling the code without any intention to use unit tests. If that is the case we do not want to be doing any registrations at all. On the other hand, we might be wanting to unit test the case when pop_debugging is false.

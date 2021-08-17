@@ -1,16 +1,43 @@
 The main development work of Poplog predates the popularity of unit-testing frameworks. One of the challenges in putting unit testing into Poplog is the absence of any distinct 'compilation' phase in Poplog's workflow and hence no natural place to add testing hooks. Also it should always be possible to compile code that has unit tests without any overhead. This note describes a design that overcomes these challenges.
 
-# uses-unittest TESTS.p
+# uses-unittests TESTS.p
 
-The key idea is to separate unit-tests for a file SOURCE.p into another file (say) TESTS.p. When we compile SOURCE.p the only action taken is to register the link between SOURCE.p and TESTS.p. This link can be allowed to be a many-to-many relationship; no complications arise from this. We can pick up the filename using `popfilename` - if it is false then `uses-unittest` will have no effect (maybe a warning?).
+The key idea is to separate unit-tests for a file SOURCE.p into another file (say) TESTS.p. When we compile SOURCE.p the only action taken is to register the link between SOURCE.p and TESTS.p. This link can be allowed to be a many-to-many relationship; no complications arise from this. We can pick up the filename using `popfilename` - if it is false then `uses-unittests` will have no effect (maybe a warning?). We also need to capture the `popsection` so we can reinstate that when we run the TESTS.p file.
 
-## Defining a unit test
-
-GOT HERE
 
 ## Running Unit Test
 
 The TESTS.p files will be compiled from source each time the tests are run. This means that top-level constants get recalculated on each test and subtle compile-time issues are avoided.
+
+## Defining a unit test
+
+The test definition syntax needs to allow for an optional variable name, an optional descriptive name, an optional identification of the procedure that is under test. The minimal unit-test looks like:
+```
+define :unittest;
+    ;;; Arrange
+    lvars test_data = [ 1 2 3 ];
+    ;;; Act
+    lvars result = reverse( test_data );
+    ;;; Assert
+    assert test_data = result;
+enddefine;
+```
+And a fully instantiated unit test looks like:
+```
+define :unittest test_reverse 
+with_props    'reversal of a non-empty list' 
+with_subject  reverse;
+    ;;; Arrange
+    lvars test_data = [ 1 2 3 ];
+    ;;; Act
+    lvars result = reverse( test_data );
+    ;;; Assert
+    assert [ 3 2 1 ] = result;
+enddefine
+```
+
+Unit-tests may be anonymous i.e. have no variable associated with them. This relieves the programmer of the burden of finding complicated naming conventions. By default any variable is declared as `lconstant` so that the variables do not permanently pollute the associated section.  The idprops of the dynamically enclosing unit test is used to report problems by the assert, which is a syntax word that can be used in any context (which means that unittests have to be marked so that they can be identified in the stack of `syscallers`).
+
 
 ## ENTER test [FolderPath] RETURN
 

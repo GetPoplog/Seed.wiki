@@ -31,10 +31,20 @@ poplog (pop11|prolog|clisp|pml) [OPTION]... [VEDCOMMAND] [FILE]...
      %nobanner
          Suppress printing of the Poplog banner.
 
-    These interpreter commands have four different argument-patterns:
+    These interpreter commands (pop11, prolog, clisp, pml) have four different 
+    argument-patterns:
 
     1. If no other arguments are given, this will start a read-eval-print loop
-    (REPL) in the specified language.
+    (REPL) in the specified language. For example:
+
+        % poplog pop11
+
+        Sussex Poplog (Version 16.0001 Thu 12 Aug 00:47:01 BST 2021)
+        Copyright (c) 1982-1999 University of Sussex. All rights reserved.
+
+        Setpop
+        : 
+
 
     2. If a file argument is given, this will start Poplog in the specified
     language, load and run the file and then exit. This implies --noinit.
@@ -76,7 +86,7 @@ poplog [OPTION]... (help|teach|doc|ref) [TOPIC]
     If found opens a buffer in the editor and otherwise drops into a REPL.
 
 
-RESTRICTED AND UNRESTRICTED MODE
+MODES
 
 poplog --run [OPTION]...
     This option forces the Poplog to use the pre-set defaults for all 
@@ -91,11 +101,41 @@ poplog --dev [OPTION]...
     normal mode for programming in Poplog. It is not normally necessary to
     supply this option.
 
+poplog --gui=(motif|xt) [OPTION]...
+poplog --no-gui [OPTION]...
+    Poplog can be used with an X-windows graphical user interface (GUI)
+    or simply inside a terminal (`--no-gui`). The GUI look-and-feel can either 
+    use the Motif toolkit (--gui=motif) or a much plainer X-toolkit style 
+    (`--gui=xt`). This completely changes the appearance of VED, the built-in
+    editor, for example.
+
+    Because Poplog's saved-images are always made relative to a base 
+    executable, experienced programmers do need to be aware that these options 
+    select between different 'editions' of Poplog, which share the vast majority 
+    of files but have their own $popsys folder, where their specialised 
+    executables are kept.
+
+    As a consequence, if you make a saved image with one 'edition' of Poplog
+    you have to restore it with the same edition. 
+    
+    If neither `--gui` nor `--no-gui` are specified then the default depends 
+    on whether poplog is being run interactively (--dev) or as a script (--run).
+    In interactive mode, the environment variable $POPLOG_GUI_OPTION is checked, 
+    which should have one of the options as its value: `--no-gui`, `--gui=xt` 
+    or `--gui=motif`. Otherwise it falls back to `gui=motif`.
+
+    When poplog is being run as a script (--run) then the default is `--no-gui`
+    (run without X-windows).
+
 
 UTILITY ACTIONS
 
 poplog --help
     A special case that shows this usage information.
+
+poplog --version
+    Show version information for GetPoplog and the base Poplog system on 
+    standard output and exits successfully.
 
 poplog [NAME=VALUE]... [COMMAND [ARG]...]
     Adds/modifies environment variables in the Poplog environment for the

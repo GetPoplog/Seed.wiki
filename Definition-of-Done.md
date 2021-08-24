@@ -25,4 +25,9 @@ Our definition of done is the set of criteria we need to meet for completing a p
 
 ## Shell Scripting
 
-- All shell variables will be quoted
+- All scripts will pass the shellcheck
+  - e.g. all shell variables will be quoted
+- Scripts will use the long-options for all Unix commands unless the short-codes are explicitly allowed
+  - `tar` we all `-xvfcC`
+  - `mkdir` we allow `-p`
+  - `grep` we allow `-Rliv`

@@ -29,3 +29,6 @@
 - [Section Shards](/GetPoplog/Seed/wiki/Proposal:-Shards)
 - [Unit Test Library](/GetPoplog/Seed/wiki/Proposal:-Unit-Testing-Library)
 - [Modules](/GetPoplog/Seed/wiki/Proposal:-Modules)
+- [Type Hints](/GetPoplog/Seed/wiki/Proposal:-Optional-Type-Hints)
+- [Default Parameters](/GetPoplog/Seed/wiki/Proposal:-Default-Parameters)
+- [Tagged Records](/GetPoplog/Seed/wiki/Proposal:-Tagged-Records)

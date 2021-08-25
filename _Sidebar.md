@@ -25,7 +25,7 @@
 - [Build images](Build-images)
 
 **Proposals**
-- [Empty Sections](Proposal:-Empty-Sections)
-- [Section Shards](Proposal:-Shards)
-- [Unit Test Library](Proposal:-Unit-Testing-Library)
-- [Modules](Proposal:-Modules)
+- [Empty Sections](/GetPoplog/Seed/wiki/Proposal:-Empty-Sections)
+- [Section Shards](/GetPoplog/Seed/wiki/Proposal:-Shards)
+- [Unit Test Library](/GetPoplog/Seed/wiki/Proposal:-Unit-Testing-Library)
+- [Modules](/GetPoplog/Seed/wiki/Proposal:-Modules)

@@ -23,3 +23,9 @@
 - [Release Process](Release-process)
 - [Packaging](Packaging)
 - [Build images](Build-images)
+
+**Proposals**
+- [Empty Sections](Proposal:-Empty-Sections)
+- [Section Shards](Proposal:-Shards)
+- [Unit Test Library](Proposal:-Unit-Testing-Library)
+- [Modules](Proposal:-Modules)

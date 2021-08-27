@@ -29,7 +29,7 @@ And a fully instantiated unit test looks like:
 with
     subject = reverse,
     expects = 'the reverse of a short list is equal to a reversed copy' 
-define :unittest test_reverse
+define :unittest test_reverse();
     ;;; Arrange
     lvars test_data = [ 1 2 3 ];
     ;;; Act

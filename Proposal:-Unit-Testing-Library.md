@@ -52,6 +52,26 @@ This will report a green status on the command line. A red status is reported by
 
 To run unit tests at the top-level the procedure `run_unittests(path: string, format?: word)` can be used. The allowed formats will be `"markdown"`, `"xml"` and `"text"`. The default will be `"text"`. The results are sent to `cucharout`.
 
+# Generating new unittests
+
+We often need to run the same test function over a lot of data. It is not enough to merely run a loop over test-data because then the final test-report will show only the first failure and will lack detail. Hence is useful to be able to dynamically generate unit tests. We accomplish that with the `newunittest(test_name: word, subject: procedure, test_description: string, test_body: item* -> (), test_data: iterable<item>)` procedure:
+```
+lvars mytest = newunittest(
+    "mytest", 
+    reverse, 
+    'the reverse of a short list is equal to a reversed copy', 
+    procedure();
+    endprocedure,
+    []
+)
+```
+
+Having built a unit test, it can be called in order to execute the test & add to the test-results.
+```
+mytest()
+```
+
+
 # Clearing pre-existing registrations
 
 When SOURCE.p is recompiled, we want to clear away old registrations associated with SOURCE.p. This can only be reliably achieved if we can identify a recompilation. To do this, we will modify `sysCOMPILE` so that it has a unique value (an integer) associated with a new dlocalised variable `pop_sysCOMPILE_ID`. That ID is only guaranteed to be unique within a single Poplog process (it will count up from 0).

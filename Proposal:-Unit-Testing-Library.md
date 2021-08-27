@@ -26,9 +26,10 @@ enddefine;
 ```
 And a fully instantiated unit test looks like:
 ```
-define :unittest test_reverse 
-with_props    'reversal of a non-empty list' 
-with_subject  reverse;
+with
+    feature = reverse,
+    expects = 'the reverse of a short list is equal to a reversed copy' 
+define :unittest test_reverse
     ;;; Arrange
     lvars test_data = [ 1 2 3 ];
     ;;; Act

@@ -52,7 +52,18 @@ This will report a green status on the command line. A red status is reported by
 
 To run unit tests at the top-level the procedure `run_unittests(path: string, format?: word)` can be used. The allowed formats will be `"markdown"`, `"xml"` and `"text"`. The default will be `"text"`. The results are sent to `cucharout`.
 
-# Generating new unittests
+# Unit Test Objects
+
+## Calling one unittest from another
+
+The `define :unittest foo;` syntax will declare `foo` as a top-level `lvars` and bind it to the unit-test object. It can then be called from inside another unit test like this:
+```
+foo( bindings )
+```
+It will be reported as a subsidiary test of the main test. Please see the `bindings` proposal.
+
+
+## Generating new unittests
 
 We often need to run the same test function over a lot of data. It is not enough to merely run a loop over test-data because then the final test-report will show only the first failure and will lack detail. Hence is useful to be able to dynamically generate unit tests. We accomplish that with the `newunittest(test_name: word, subject: procedure, test_description: string, test_body: item* -> (), test_data: iterable<item>)` procedure:
 ```

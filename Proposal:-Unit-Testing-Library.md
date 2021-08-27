@@ -27,7 +27,7 @@ enddefine;
 And a fully instantiated unit test looks like:
 ```
 with
-    feature = reverse,
+    subject = reverse,
     expects = 'the reverse of a short list is equal to a reversed copy' 
 define :unittest test_reverse
     ;;; Arrange

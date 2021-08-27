@@ -12,7 +12,7 @@ vars myfunkyproc =
 
 ;;; Where frozval_name is a mechanism for associating words with frozval indexes, which 
 ;;; might be implemented with a weak (tmpval) identity based hash table. Or it might
-;;; set pdprops to a pair and put the name in the front and the vector of names in the back.
+;;; set pdprops to a pair and put the name in the front and a distinctive vector of names in the back.
 ;;; frozval_slot_name: ( int, closure ) -> word
 ;;; updater( frozval_slot_name ): (word, int, closure) -> ()
 "optparam1" -> frozval_slot_name( 1, myfunkyproc );

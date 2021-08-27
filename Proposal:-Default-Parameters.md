@@ -87,7 +87,7 @@ define myfunkyproc{ optparam1 = 0, optparam2 = false }( x );
 enddefine;
 ```
 
-Observation: The curly brackets vs square brackets is a free choice.
+Observation: The curly brackets vs square brackets is a free choice, although it might be wise to reserve square brackets for indexing.
 Comment: I don't really care that much about the bracket style, square braces are somewhat preferable given they don't require the shift key 
 
 Observation: Putting the default arguments first or second is a bigger decision, although both are available.

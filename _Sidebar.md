@@ -31,4 +31,4 @@
 - [Modules](/GetPoplog/Seed/wiki/Proposal:-Modules)
 - [Type Hints](/GetPoplog/Seed/wiki/Proposal:-Optional-Type-Hints)
 - [Default Parameters](/GetPoplog/Seed/wiki/Proposal:-Default-Parameters)
-- [Tagged Records](/GetPoplog/Seed/wiki/Proposal:-Tagged-Records)
+- [Tagged Records](/GetPoplog/Seed/wiki/Proposal:-Bindings-aka-Records)

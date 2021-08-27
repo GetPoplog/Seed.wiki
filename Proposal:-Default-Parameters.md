@@ -11,7 +11,8 @@ vars myfunkyproc =
     endprocedure(% 0, false %);
 
 ;;; Where frozval_name is a mechanism for associating words with frozval indexes, which 
-;;; would be implemented with a weak (tmpval) identity based hash table.
+;;; might be implemented with a weak (tmpval) identity based hash table. Or it might
+;;; set pdprops to a pair and put the name in the front and the vector of names in the back.
 ;;; frozval_slot_name: ( int, closure ) -> word
 ;;; updater( frozval_slot_name ): (word, int, closure) -> ()
 "optparam1" -> frozval_slot_name( 1, myfunkyproc );
@@ -39,6 +40,7 @@ sysCALL( "==" );
 lvars cache_valid_label = sysNEW_LABEL();
 sysIFSO( cache_valid_label );
 
+;;; --- BEGIN - from the BEGIN to END would actually be a function call and not inlined
 ;;; recalculate cache
 sysPUSHQ( "optparam1" );
 sysPUSH( "myfunkyproc" );
@@ -50,6 +52,7 @@ sysUCALL( "fast_cont" );
 sysPUSH( "myfunkyproc" );
 sysPUSHQ( last_used_ref );
 sysUCALL( "fast_cont" );
+;;; --- END
 
 sysLABEL( cache_valid_label );
 

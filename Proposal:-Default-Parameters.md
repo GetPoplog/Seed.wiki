@@ -17,7 +17,7 @@ vars myfunkyproc =
 "optparam1" -> frozval_slot_name( 1, myfunkyproc );
 "optparam2" -> frozval_slot_name( 2, myfunkyproc );
 ```
-The element that makes this concept efficient, even when `pop_debugging` is `true` (which is the tricky case), is that it is relatively easy to write efficient calling code:
+The element that makes this concept efficient, even when `pop_debugging` is `true` (which is the tricky case), is that it is relatively easy to write reasonably efficient calling code:
 ```
 myfunkyproc{ optparam2 = true }( x ) becomes ...
 

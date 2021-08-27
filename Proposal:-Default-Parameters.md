@@ -2,7 +2,70 @@
 
 Outline: A feature where Pop-11 procedures can be defined with named and optional default parameters. Naming and optionality should be independent.
 
-# Reification
+# Implementation
+
+The low-level design I have in mind is to implement procedures with default parameters as an enhanced closure, where each of the frozvals are named. Very roughly the concept is:
+```
+vars myfunkyproc = 
+    procedure( x, optparam1, optparam2 );
+    endprocedure(% 0, false %);
+
+;;; Where frozval_name is a mechanism for associating words with frozval indexes, which 
+;;; would be implemented with a weak (tmpval) identity based hash table.
+;;; frozval_slot_name: ( int, closure ) -> word
+;;; updater( frozval_slot_name ): (word, int, closure) -> ()
+"optparam1" -> frozval_slot_name( 1, myfunkyproc );
+"optparam2" -> frozval_slot_name( 2, myfunkyproc );
+```
+The element that makes this concept efficient, even when `pop_debugging` is `true` (which is the tricky case), is that it is relatively easy to write efficient calling code:
+```
+myfunkyproc{ optparam2 = true }( x ) becomes ...
+
+;;; compile code for the arguments
+sysPUSH( "x" );   
+
+;;; push the frozvals onto the stack
+sysPUSH( "myfunkyproc" );
+sysCALL( "explode" );
+
+;;; now check cache
+lvars last_used_ref = consref( false );      ;;; last call
+lvars optparam2_ref = consref( false );      ;;; slot cache for optparam2
+
+sysPUSH( "myfunkyproc" );
+sysPUSHQ( last_used_ref );
+sysCALL( "fast_cont" );
+sysCALL( "==" );
+lvars cache_valid_label = sysNEW_LABEL();
+sysIFSO( cache_valid_label );
+
+;;; recalculate cache
+sysPUSHQ( "optparam1" );
+sysPUSH( "myfunkyproc" );
+sysCALL( "frozval_slot_index" );
+sysPUSHQ( optparam2_ref );
+sysUCALL( "fast_cont" );
+
+;;; and reset as clean
+sysPUSH( "myfunkyproc" );
+sysPUSHQ( last_used_ref );
+sysUCALL( "fast_cont" );
+
+sysLABEL( cache_valid_label );
+
+;;; and now update the stack entries
+;;; calculate the RHS of the optional parameter
+sysPUSH( "true" );
+;;; and move to the right place
+sysPUSHQ( optparam2_ref );
+sysCALL( "fast_cont" );
+sysUCALL( "subscr_stack );
+
+;;; Finally invoke the underlying procedure
+sysPUSH( "myfunkyproc" );
+sysCALL( "pdpart" );
+sysCALLS( undef );
+```
 
 
 
@@ -10,11 +73,9 @@ Outline: A feature where Pop-11 procedures can be defined with named and optiona
 
 ## Design A 
 
-Question: could you  do a syntax like `fn(x, y)[z]` ?
+Question: could you do a syntax like `fn(x, y)[z]` ? As far as my personal taste goes, I'd prefer terser syntax like that.
 
-
-Yes, the syntax fn(x, y)[z] is a minor variation on my first proposal, although I put the optional parameters first & used curly brackets.
-Comment: As far as my personal taste goes, I'd prefer terser syntax like that or your first proposal
+Yes, this is a minor variation on the following design, although I put the optional parameters first & used curly brackets.
 
 ```
 define myfunkyproc{ optparam1 = 0, optparam2 = false }( x );

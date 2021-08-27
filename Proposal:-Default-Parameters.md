@@ -58,7 +58,7 @@ sysLABEL( cache_valid_label );
 
 ;;; and now update the stack entries
 ;;; calculate the RHS of the optional parameter
-sysPUSH( "true" );
+sysPUSH( "true" );                         ;;; NB. We must check this yields one and only one value
 ;;; and move to the right place
 sysPUSHQ( optparam2_ref );
 sysCALL( "fast_cont" );
@@ -70,6 +70,7 @@ sysCALL( "pdpart" );
 sysCALLS( undef );
 ```
 
+When `pop_debugging` is `false` we can do very much better than this because we can hard-code the indexes. 
 
 
 # Alternative Syntax Designs

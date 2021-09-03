@@ -10,6 +10,10 @@ $TERM;
 'xterm' -> $TERM;
 ```
 
+Also supported is `$"'Strange-Variable'".
+
+The following is not supported `${PWD}` because `${...}` is best used for other things.
+
 ## $STRING - string interpolation
 
 This supports string interpolation. e.g. $'This is {your_name} life'

@@ -31,3 +31,8 @@ Our definition of done is the set of criteria we need to meet for completing a p
   - `tar` we all `-xvfcC`
   - `mkdir` we allow `-p`
   - `grep` we allow `-Rliv`
+
+## Pop-11 Coding Standards
+
+- `*.p` files will include a final newline immediately before the end of file (i.e. line terminator). Required for good behaviour with VED.
+- `*.p` files will begin with `compile_mode :pop11 +strict` and assign the section immediately afterwards.

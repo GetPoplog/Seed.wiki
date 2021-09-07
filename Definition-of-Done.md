@@ -42,3 +42,7 @@ Our definition of done is the set of criteria we need to meet for completing a p
 
 - `*.p` files will include a final newline immediately before the end of file (i.e. line terminator). Required for good behaviour with VED.
 - `*.p` files will begin with `compile_mode :pop11 +strict` and assign the section immediately afterwards.
+- Autoloadable files will be accompanied by matching help files that document the autoloadable identifier.
+- Autoloadable variables will be global, so that they work no matter what section they are loaded from.
+- Library files will be accompanied by matching help files that document all the top-level identifiers.
+- Library files will be idempotent, typically guarded by an `#_IF`.

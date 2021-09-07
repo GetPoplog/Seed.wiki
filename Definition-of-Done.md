@@ -27,7 +27,7 @@ Our definition of done is the set of criteria we need to meet for completing a p
 
 ## General
 
-- We prefer spaces to tabs for layout in all contexts. This is because tabs have inconsistent layout rules. N.B. Makefiles are excluded because tabs/spaces are significant. 
+- We prefer spaces to tabs for layout in all contexts. This is because tab-indented text is displayed inconsistently on the system that we use. N.B. Makefiles are excluded because tabs/spaces are significant. 
 
 ## Shell Scripting
 

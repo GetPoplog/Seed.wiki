@@ -11,7 +11,7 @@ The key idea is to separate unit-tests for a file SOURCE.p into another file (sa
 
 The TESTS.p files will be compiled from source each time the tests are run. This means that top-level constants get recalculated on each test and subtle compile-time issues are avoided.
 
-## Defining a unit test
+## Defining/Registering a unit test
 
 The test definition syntax needs to allow for an optional variable name, an optional descriptive name, an optional identification of the procedure that is under test. The minimal unit-test looks like:
 ```
@@ -24,6 +24,8 @@ define :unittest;
     assert test_data = result;
 enddefine;
 ```
+Unit-tests may be anonymous i.e. have no variable associated with them. This relieves the programmer of the burden of finding complicated naming conventions.  Because this unit-test is not bound to a variable, the only effect is that the test is registered using `register_unittest( unittest )`.
+
 And a fully instantiated unit test looks like:
 ```
 with
@@ -38,8 +40,9 @@ define :unittest test_reverse();
     assert [ 3 2 1 ] = result;
 enddefine
 ```
+This declaration binds to the variable `test_reverse`, which is useful for testing during development. Once the test is developed the variable should be declared as `lconstant`. The test is also registered.
 
-Unit-tests may be anonymous i.e. have no variable associated with them. This relieves the programmer of the burden of finding complicated naming conventions. By default any variable is declared as `lconstant` so that the variables do not permanently pollute the associated section.  The idprops of the dynamically enclosing unit test is used to report problems by the assert, which is a syntax word that can be used in any context (which means that unittests have to be marked so that they can be identified in the stack of `syscallers`).
+Registering a unit test only has an effect inside the unittest runner (`run_unittests`) where the test is added to the list of tests to run. Outside of the unittest runner it will simply run the test immediately as if the test runner was invoked on just that one test.
 
 
 ## ENTER test [FolderPath] RETURN
@@ -56,12 +59,11 @@ To run unit tests at the top-level the procedure `run_unittests(path: string, fo
 
 ## Calling one unittest from another
 
-The `define :unittest foo;` syntax will declare `foo` as a top-level `lvars` and bind it to the unit-test object. It can then be called from inside another unit test like this:
+The `define :unittest foo;` syntax will declare `foo` and bind it to the unit-test object. It can then be called from inside another unit test like this:
 ```
-foo( bindings )
+foo()
 ```
-It will be reported as a subsidiary test of the main test. Please see the `bindings` proposal.
-
+It will be reported as a subsidiary test of the main test.
 
 ## Generating new unittests
 

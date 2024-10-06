@@ -15,6 +15,7 @@
 
 **Background Info**
 - [Poplog file system layout](Layout-of-the-Poplog-forest)
+- [Poplog distributions](Poplog-distributions)
 
 **Building Info**
 - [Dependencies](Dependencies)

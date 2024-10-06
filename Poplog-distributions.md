@@ -12,6 +12,8 @@ Distributions typically differ on:
 
 # Known Distributions (in alphabetical order)
 
+(Please note that these notes were written by the maintainer of GetPoplog from memory - corrections welcomed!)
+
 ## FreePoplog
 
 - Start page: 
